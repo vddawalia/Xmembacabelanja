@@ -1,0 +1,2881 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>السُّوقُ وَالتَّسَوُّقُ - Media Pembelajaran Interaktif Bahasa Arab Kelas X</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Amiri & Noto Naskh Arabic untuk Teks Arab Berharakat, Plus Jakarta Sans untuk UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            arabic: ['"Noto Naskh Arabic"', '"Amiri"', 'serif'],
+            amiri: ['"Amiri"', 'serif']
+          },
+          colors: {
+            emerald: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            },
+            amber: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f8faf9;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+
+    .font-arabic {
+      font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+      direction: rtl;
+      line-height: 2.1;
+    }
+
+    .font-amiri {
+      font-family: 'Amiri', serif;
+      direction: rtl;
+    }
+
+    /* Animasi lembut untuk ilustrasi pasar */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes swayAwning {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(1.5deg); }
+    }
+    @keyframes cloudDrift {
+      0% { transform: translateX(-10px); }
+      50% { transform: translateX(15px); }
+      100% { transform: translateX(-10px); }
+    }
+    .animate-float { animation: floatSlow 3.5s ease-in-out infinite; }
+    .animate-sway { animation: swayAwning 4s ease-in-out infinite; transform-origin: top center; }
+    .animate-cloud { animation: cloudDrift 8s ease-in-out infinite; }
+
+    /* Highlight kata kunci dalam teks bacaan */
+    .vocab-highlight {
+      background-color: #fef3c7;
+      border-bottom: 2px dashed #d97706;
+      padding: 0 4px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .vocab-highlight:hover {
+      background-color: #fde68a;
+      color: #92400e;
+    }
+
+    /* Highlight kalimat aktif saat audio dibaca */
+    .sentence-active {
+      background-color: #d1fae5;
+      border-radius: 10px;
+      padding: 4px 10px;
+      box-shadow: 0 0 0 2px #10b981;
+    }
+
+    /* Pola Islami halus di background header */
+    .islamic-pattern {
+      background-image: radial-gradient(#059669 0.75px, transparent 0.75px), radial-gradient(#059669 0.75px, #ecfdf5 0.75px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    /* Stylesheet khusus Cetak / Print Rapor Hasil Belajar */
+    @media print {
+      body { background: white !important; }
+      #sidebar-nav, #mobile-header, .no-print { display: none !important; }
+      #main-content { margin-left: 0 !important; padding: 0 !important; width: 100% !important; }
+      .print-only-card { box-shadow: none !important; border: 2px solid #047857 !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row">
+
+  <!-- Toast / Message Box (Pengganti alert()) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none max-w-sm">
+    <div id="toast-content" class="bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 border border-slate-700">
+      <span id="toast-icon" class="text-xl">✨</span>
+      <p id="toast-message" class="text-sm font-medium leading-snug"></p>
+    </div>
+  </div>
+
+  <!-- Modal Identitas Siswa (Bisa dibuka kapan saja) -->
+  <div id="student-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-emerald-100">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-lg">🎓</div>
+          <div>
+            <h3 class="font-bold text-lg text-slate-800">Identitas Peserta Didik</h3>
+            <p class="text-xs text-slate-500">Data ini akan tampil pada Rapor Hasil Belajar</p>
+          </div>
+        </div>
+        <button onclick="closeStudentModal()" class="p-2 text-slate-400 hover:text-slate-600 rounded-xl hover:bg-slate-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form onsubmit="saveStudentIdentity(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Nama Lengkap Siswa</label>
+          <input type="text" id="modal-name" required placeholder="Contoh: Ahmad Fauzan" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Kelas</label>
+            <input type="text" id="modal-class" required placeholder="Contoh: X IPA 1 / X-A" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Nomor Absen</label>
+            <input type="number" id="modal-absen" required min="1" max="60" placeholder="Contoh: 12" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none text-sm" />
+          </div>
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="closeStudentModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">Batal</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-200">Simpan Identitas</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Mobile Top Header -->
+  <header id="mobile-header" class="lg:hidden bg-emerald-800 text-white px-4 py-3 flex items-center justify-between sticky top-0 z-40 shadow-md">
+    <div class="flex items-center gap-2.5">
+      <button onclick="toggleMobileSidebar()" class="p-2 rounded-xl bg-emerald-700/80 hover:bg-emerald-600">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+      <div>
+        <span class="font-arabic text-lg font-bold text-amber-300 leading-none block">السُّوقُ وَالتَّسَوُّقُ</span>
+        <span class="text-[11px] text-emerald-100">Bahasa Arab Kelas X SMA/MA</span>
+      </div>
+    </div>
+    <button onclick="openStudentModal()" class="text-xs bg-emerald-900/80 border border-emerald-600 px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+      <i data-lucide="user-check" class="w-3.5 h-3.5 text-amber-300"></i>
+      <span id="mobile-student-badge" class="truncate max-w-[90px]">Isi Nama</span>
+    </button>
+  </header>
+
+  <!-- Sidebar Navigasi -->
+  <aside id="sidebar-nav" class="fixed inset-y-0 left-0 z-40 w-72 bg-white border-r border-slate-200 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-300 shadow-xl lg:shadow-none">
+    <!-- Brand Header -->
+    <div class="p-5 bg-gradient-to-br from-emerald-800 via-emerald-700 to-teal-800 text-white relative overflow-hidden">
+      <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-amber-400/15 blur-md"></div>
+      <div class="flex items-center justify-between">
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30 text-[11px] font-semibold">
+          Kelas X SMA/MA
+        </span>
+        <button onclick="toggleMobileSidebar()" class="lg:hidden text-emerald-200 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <h1 class="font-arabic text-2xl font-bold text-amber-300 mt-2 leading-tight">السُّوقُ وَالتَّسَوُّقُ</h1>
+      <p class="text-xs text-emerald-100 mt-1 font-medium">Belajar Memahami Teks Belanja</p>
+
+      <!-- Kartu Profil Siswa Mini di Sidebar -->
+      <div onclick="openStudentModal()" class="mt-4 p-2.5 rounded-2xl bg-emerald-900/60 border border-emerald-600/50 cursor-pointer hover:bg-emerald-900 transition flex items-center justify-between">
+        <div class="flex items-center gap-2.5 overflow-hidden">
+          <div class="w-8 h-8 rounded-xl bg-amber-400 text-emerald-950 font-extrabold flex items-center justify-center text-sm shrink-0">
+            <i data-lucide="user" class="w-4 h-4"></i>
+          </div>
+          <div class="truncate">
+            <p id="sidebar-student-name" class="text-xs font-bold text-white truncate">Peserta Didik</p>
+            <p id="sidebar-student-info" class="text-[11px] text-emerald-200 truncate">Klik untuk isi identitas</p>
+          </div>
+        </div>
+        <i data-lucide="edit-3" class="w-3.5 h-3.5 text-amber-300 shrink-0"></i>
+      </div>
+    </div>
+
+    <!-- Daftar Menu Navigasi (10 Fitur) -->
+    <nav class="flex-1 overflow-y-auto p-3 space-y-1" id="nav-menu-list">
+      <!-- Diisi dinamis oleh JS -->
+    </nav>
+
+    <!-- Progress Bar Keseluruhan -->
+    <div class="p-4 border-t border-slate-100 bg-slate-50/80">
+      <div class="flex items-center justify-between text-xs font-semibold text-slate-600 mb-1.5">
+        <span>Progres Belajar</span>
+        <span id="overall-progress-text" class="text-emerald-700 font-bold">0%</span>
+      </div>
+      <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+        <div id="overall-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Backdrop Mobile -->
+  <div id="sidebar-backdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-slate-900/40 z-30 hidden lg:hidden"></div>
+
+  <!-- Konten Utama -->
+  <main id="main-content" class="flex-1 lg:ml-72 min-h-screen p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto w-full">
+
+    <!-- =====================================================================
+         SECTION 1: HALAMAN PEMBUKA (BERANDA)
+    ====================================================================== -->
+    <section id="sec-home" class="page-section space-y-6">
+      <div class="rounded-3xl bg-gradient-to-br from-emerald-800 via-emerald-700 to-teal-800 text-white p-6 sm:p-10 shadow-xl relative overflow-hidden">
+        <!-- Dekorasi Cahaya -->
+        <div class="absolute top-0 right-0 w-72 h-72 bg-amber-400/15 rounded-full blur-3xl -mr-20 -mt-20"></div>
+        <div class="absolute bottom-0 left-0 w-64 h-64 bg-teal-400/15 rounded-full blur-3xl -ml-16 -mb-16"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+          <!-- Kolom Kiri: Judul & Identitas -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex flex-wrap items-center gap-2 bg-white/15 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-semibold text-amber-200 border border-white/20">
+              <span>📚 Mata Pelajaran: Bahasa Arab</span>
+              <span>•</span>
+              <span>🎓 Kelas X SMA/MA</span>
+            </div>
+
+            <div>
+              <h1 class="font-arabic text-4xl sm:text-5xl lg:text-6xl font-bold text-amber-300 drop-shadow-sm leading-snug">
+                السُّوقُ وَالتَّسَوُّقُ
+              </h1>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-2 tracking-tight">
+                Belajar Memahami Teks Tentang Belanja
+              </h2>
+            </div>
+
+            <div class="bg-emerald-950/50 border border-emerald-400/30 rounded-2xl p-4">
+              <p class="text-xs uppercase tracking-wider text-amber-300 font-bold mb-1">🎯 Capaian Pembelajaran (مَهَارَةُ الْقِرَاءَةِ)</p>
+              <p class="text-sm sm:text-base text-emerald-50 leading-relaxed">
+                "Peserta didik dapat memahami teks sederhana terkait aktivitas belanja di pasar serta menemukan informasi tersurat maupun tersirat di dalamnya."
+              </p>
+            </div>
+
+            <!-- Form Cepat Identitas Siswa -->
+            <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 sm:p-5">
+              <p class="text-xs font-bold uppercase tracking-wider text-amber-200 mb-3">✍️ Lengkapi Identitas Sebelum Memulai</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                <input type="text" id="home-input-name" placeholder="Nama Lengkap" class="px-3.5 py-2.5 rounded-xl bg-white text-slate-800 text-sm font-medium placeholder-slate-400 outline-none focus:ring-2 focus:ring-amber-400" />
+                <input type="text" id="home-input-class" placeholder="Kelas (mis. X-A)" class="px-3.5 py-2.5 rounded-xl bg-white text-slate-800 text-sm font-medium placeholder-slate-400 outline-none focus:ring-2 focus:ring-amber-400" />
+                <input type="number" id="home-input-absen" placeholder="No. Absen" min="1" max="60" class="px-3.5 py-2.5 rounded-xl bg-white text-slate-800 text-sm font-medium placeholder-slate-400 outline-none focus:ring-2 focus:ring-amber-400" />
+              </div>
+              <div class="flex flex-wrap items-center gap-3">
+                <button onclick="startLearningFromHome()" class="px-6 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold text-sm sm:text-base shadow-lg shadow-amber-500/30 transition transform hover:-translate-y-0.5 flex items-center gap-2">
+                  <span>MULAI BELAJAR</span>
+                  <i data-lucide="arrow-right-circle" class="w-5 h-5"></i>
+                </button>
+                <button onclick="navigateTo('sec-guide')" class="px-5 py-3.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm transition flex items-center gap-2">
+                  <i data-lucide="compass" class="w-4 h-4"></i>
+                  <span>Petunjuk & Tujuan</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Ilustrasi SVG Pasar Tradisional Beranimasi -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="w-full max-w-md bg-gradient-to-b from-sky-200 via-amber-50 to-emerald-100 rounded-3xl p-4 shadow-2xl border-4 border-white/30">
+              <svg viewBox="0 0 400 320" class="w-full h-auto rounded-2xl overflow-visible">
+                <!-- Langit & Matahari -->
+                <circle cx="330" cy="55" r="28" fill="#FBBF24" class="animate-float" />
+                <circle cx="330" cy="55" r="36" fill="#FBBF24" opacity="0.25" />
+                
+                <!-- Awan bergerak -->
+                <g class="animate-cloud">
+                  <path d="M55 65 Q65 45 85 50 Q100 38 118 52 Q132 52 132 66 Q132 78 116 78 L60 78 Q45 78 45 66 Q45 58 55 65 Z" fill="#FFFFFF" opacity="0.9"/>
+                </g>
+                <g class="animate-cloud" style="animation-delay: 2s;">
+                  <path d="M210 42 Q218 28 234 32 Q245 22 258 33 Q268 33 268 43 Q268 52 256 52 L214 52 Q202 52 202 43 Z" fill="#FFFFFF" opacity="0.8"/>
+                </g>
+
+                <!-- Kubah Masjid Latar Belakang -->
+                <path d="M165 140 Q200 90 235 140 Z" fill="#10B981" />
+                <rect x="198" y="82" width="4" height="14" fill="#D97706" />
+                <circle cx="200" cy="80" r="4" fill="#F59E0B" />
+                <rect x="155" y="140" width="90" height="65" fill="#A7F3D0" />
+
+                <!-- Tanah / Jalan Pasar -->
+                <rect x="0" y="245" width="400" height="75" rx="12" fill="#FDE68A" />
+                <path d="M0 245 Q200 235 400 245" stroke="#F59E0B" stroke-width="3" fill="none" />
+
+                <!-- Kios Kiri (Buah-buahan) -->
+                <g>
+                  <rect x="25" y="155" width="145" height="95" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+                  <!-- Tenda Bergaris -->
+                  <g class="animate-sway">
+                    <path d="M15 155 L35 120 L160 120 L180 155 Z" fill="#EF4444" />
+                    <path d="M45 155 L58 120 L82 120 L75 155 Z" fill="#FFFFFF" />
+                    <path d="M105 155 L110 120 L134 120 L135 155 Z" fill="#FFFFFF" />
+                    <!-- Gelombang bawah tenda -->
+                    <circle cx="30" cy="155" r="14" fill="#EF4444" />
+                    <circle cx="58" cy="155" r="14" fill="#FFFFFF" />
+                    <circle cx="86" cy="155" r="14" fill="#EF4444" />
+                    <circle cx="114" cy="155" r="14" fill="#FFFFFF" />
+                    <circle cx="142" cy="155" r="14" fill="#EF4444" />
+                    <circle cx="168" cy="155" r="14" fill="#FFFFFF" />
+                  </g>
+                  <!-- Keranjang Buah -->
+                  <rect x="35" y="205" width="55" height="35" rx="6" fill="#B45309" />
+                  <circle cx="48" cy="202" r="9" fill="#EF4444" />
+                  <circle cx="63" cy="200" r="9" fill="#DC2626" />
+                  <circle cx="77" cy="203" r="9" fill="#EF4444" />
+                  
+                  <rect x="102" y="205" width="55" height="35" rx="6" fill="#B45309" />
+                  <path d="M110 202 Q125 188 142 202" stroke="#FACC15" stroke-width="7" stroke-linecap="round" fill="none" />
+                  <path d="M114 206 Q128 194 146 206" stroke="#EAB308" stroke-width="6" stroke-linecap="round" fill="none" />
+                  <!-- Papan Nama Arab -->
+                  <rect x="52" y="96" width="90" height="22" rx="6" fill="#065F46" />
+                  <text x="97" y="112" text-anchor="middle" fill="#FDE047" font-family="Amiri, serif" font-size="14" font-weight="bold">سُوقُ الْفَوَاكِهِ</text>
+                </g>
+
+                <!-- Kios Kanan (Sayuran & Bahan Pokok) -->
+                <g>
+                  <rect x="230" y="155" width="145" height="95" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+                  <g class="animate-sway" style="animation-delay: 1s;">
+                    <path d="M220 155 L240 120 L365 120 L385 155 Z" fill="#059669" />
+                    <path d="M250 155 L263 120 L287 120 L280 155 Z" fill="#FBBF24" />
+                    <path d="M310 155 L315 120 L339 120 L340 155 Z" fill="#FBBF24" />
+                    <circle cx="235" cy="155" r="14" fill="#059669" />
+                    <circle cx="263" cy="155" r="14" fill="#FBBF24" />
+                    <circle cx="291" cy="155" r="14" fill="#059669" />
+                    <circle cx="319" cy="155" r="14" fill="#FBBF24" />
+                    <circle cx="347" cy="155" r="14" fill="#059669" />
+                    <circle cx="373" cy="155" r="14" fill="#FBBF24" />
+                  </g>
+                  <!-- Keranjang Sayur & Karung Beras -->
+                  <rect x="242" y="205" width="55" height="35" rx="6" fill="#92400E" />
+                  <circle cx="256" cy="202" r="10" fill="#22C55E" />
+                  <circle cx="272" cy="199" r="11" fill="#16A34A" />
+                  <circle cx="285" cy="203" r="9" fill="#4ADE80" />
+
+                  <path d="M312 240 L315 198 Q335 190 355 198 L358 240 Z" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+                  <text x="335" y="224" text-anchor="middle" fill="#92400E" font-family="Amiri, serif" font-size="13" font-weight="bold">أَرُزٌّ</text>
+
+                  <!-- Papan Nama Arab -->
+                  <rect x="255" y="96" width="95" height="22" rx="6" fill="#92400E" />
+                  <text x="302" y="112" text-anchor="middle" fill="#FEF08A" font-family="Amiri, serif" font-size="14" font-weight="bold">الْخُضْرَوَاتُ</text>
+                </g>
+
+                <!-- Karakter Pembeli Ramah di Tengah -->
+                <g class="animate-float" style="animation-duration: 3s;">
+                  <circle cx="200" cy="212" r="14" fill="#FDBA74" />
+                  <!-- Peci / Kerudung -->
+                  <path d="M186 208 Q200 192 214 208 Z" fill="#047857" />
+                  <circle cx="195" cy="211" r="1.8" fill="#1E293B" />
+                  <circle cx="205" cy="211" r="1.8" fill="#1E293B" />
+                  <path d="M196 217 Q200 221 204 217" stroke="#1E293B" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                  <path d="M182 255 L186 227 L214 227 L218 255 Z" fill="#0284C7" />
+                  <!-- Tas Belanja -->
+                  <rect x="214" y="236" width="16" height="18" rx="3" fill="#F59E0B" />
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ringkasan Fitur Cepat -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div onclick="navigateTo('sec-vocab')" class="bg-white p-5 rounded-2xl border border-slate-200 hover:border-emerald-400 hover:shadow-md transition cursor-pointer group">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition">🔤</div>
+          <h3 class="font-bold text-slate-800">16 Kosakata Inti</h3>
+          <p class="text-xs text-slate-500 mt-1">Dilengkapi audio pelafalan Arab, ilustrasi, & contoh kalimat.</p>
+        </div>
+        <div onclick="navigateTo('sec-reading')" class="bg-white p-5 rounded-2xl border border-slate-200 hover:border-emerald-400 hover:shadow-md transition cursor-pointer group">
+          <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition">📖</div>
+          <h3 class="font-bold text-slate-800">3 Teks Bacaan</h3>
+          <p class="text-xs text-slate-500 mt-1">Teks berharakat, audio per kalimat, terjemahan toggle, & latihan.</p>
+        </div>
+        <div onclick="navigateTo('sec-market')" class="bg-white p-5 rounded-2xl border border-slate-200 hover:border-emerald-400 hover:shadow-md transition cursor-pointer group">
+          <div class="w-11 h-11 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition">🏪</div>
+          <h3 class="font-bold text-slate-800">Pasar Virtual</h3>
+          <p class="text-xs text-slate-500 mt-1">Jelajahi kios, baca label harga Arab, & selesaikan misi belanja.</p>
+        </div>
+        <div onclick="navigateTo('sec-quiz')" class="bg-white p-5 rounded-2xl border border-slate-200 hover:border-emerald-400 hover:shadow-md transition cursor-pointer group">
+          <div class="w-11 h-11 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition">🏆</div>
+          <h3 class="font-bold text-slate-800">Game & Evaluasi</h3>
+          <p class="text-xs text-slate-500 mt-1">4 mini-game interaktif + 15 soal kuis dengan rapor otomatis.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 2: MENU PETUNJUK DAN TUJUAN PEMBELAJARAN
+    ====================================================================== -->
+    <section id="sec-guide" class="page-section hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Panduan & Orientasi</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-1">Petunjuk & Tujuan Pembelajaran</h2>
+          </div>
+          <span class="font-arabic text-2xl font-bold text-emerald-700 bg-emerald-50 px-4 py-2 rounded-2xl border border-emerald-200">
+            أَهْدَافُ التَّعَلُّمِ
+          </span>
+        </div>
+
+        <!-- 5 Tujuan Pembelajaran -->
+        <div class="mt-6">
+          <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">🎯</span>
+            <span>Tujuan Pembelajaran (مَهَارَةُ الْقِرَاءَةِ)</span>
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 flex items-start gap-3.5">
+              <span class="w-7 h-7 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <p class="text-sm text-slate-700 font-medium">Peserta didik mampu <strong>mengenali kosakata Bahasa Arab</strong> tentang belanja beserta pelafalan dan artinya.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 flex items-start gap-3.5">
+              <span class="w-7 h-7 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <p class="text-sm text-slate-700 font-medium">Peserta didik mampu <strong>membaca teks sederhana</strong> tentang aktivitas belanja dengan makhraj dan intonasi yang tepat.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 flex items-start gap-3.5">
+              <span class="w-7 h-7 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <p class="text-sm text-slate-700 font-medium">Peserta didik mampu <strong>menemukan informasi penting</strong> (tokoh, tempat, waktu, barang, harga) dalam teks.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 flex items-start gap-3.5">
+              <span class="w-7 h-7 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+              <p class="text-sm text-slate-700 font-medium">Peserta didik mampu <strong>menjawab pertanyaan</strong> secara tepat berdasarkan isi teks bacaan.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 flex items-start gap-3.5 md:col-span-2">
+              <span class="w-7 h-7 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">5</span>
+              <p class="text-sm text-slate-700 font-medium">Peserta didik mampu <strong>menentukan arti kosakata</strong> berdasarkan konteks kalimat dalam teks belanja.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Petunjuk Penggunaan Menu -->
+        <div class="mt-8">
+          <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center">🧭</span>
+            <span>Petunjuk Penggunaan Media Pembelajaran</span>
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/50">
+              <div class="text-xl mb-2">1️⃣ <strong>Isi Identitas</strong></div>
+              <p class="text-xs text-slate-600 leading-relaxed">Masukkan Nama, Kelas, dan Nomor Absen agar seluruh nilai latihan, game, dan kuis terekam ke Rapor Hasil Belajar.</p>
+            </div>
+            <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/50">
+              <div class="text-xl mb-2">2️⃣ <strong>Pelajari Kosakata</strong></div>
+              <p class="text-xs text-slate-600 leading-relaxed">Buka menu <em>Kosakata (الْمُفْرَدَاتُ)</em>, klik ikon speaker 🔊 untuk mendengarkan pelafalan Arab dan contoh kalimatnya.</p>
+            </div>
+            <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/50">
+              <div class="text-xl mb-2">3️⃣ <strong>Baca & Dengarkan Teks</strong></div>
+              <p class="text-xs text-slate-600 leading-relaxed">Pada menu <em>Teks Bacaan</em>, putar audio teks, klik kata yang bergaris bawah untuk melihat artinya, lalu kerjakan soal latihan.</p>
+            </div>
+            <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/50">
+              <div class="text-xl mb-2">4️⃣ <strong>Latihan & Game Edukasi</strong></div>
+              <p class="text-xs text-slate-600 leading-relaxed">Uji pemahaman membaca di 4 jenis aktivitas interaktif serta 4 mini-game edukasi dengan pengatur waktu.</p>
+            </div>
+            <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/50">
+              <div class="text-xl mb-2">5️⃣ <strong>Jelajahi Pasar Virtual</strong></div>
+              <p class="text-xs text-slate-600 leading-relaxed">Kunjungi kios virtual, klik produk untuk membaca deskripsi & harga Arab, dan selesaikan Misi Pemahaman Pasar.</p>
+            </div>
+            <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/50">
+              <div class="text-xl mb-2">6️⃣ <strong>Kuis, Refleksi & Rapor</strong></div>
+              <p class="text-xs text-slate-600 leading-relaxed">Kerjakan 15 soal evaluasi akhir, isi refleksi pembelajaran, dan cetak Rapor Hasil Belajar Anda.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 flex justify-end">
+          <button onclick="navigateTo('sec-vocab')" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center gap-2 shadow-md">
+            <span>Lanjut ke Materi Kosakata</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 3: MATERI KOSAKATA (الْمُفْرَدَاتُ)
+    ====================================================================== -->
+    <section id="sec-vocab" class="page-section hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Penguasaan Mufradat</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-1">Materi Kosakata Belanja</h2>
+            <p class="text-sm text-slate-500 mt-1">Klik tombol audio 🔊 untuk mendengarkan pelafalan Arab dan contoh kalimatnya.</p>
+          </div>
+          <div class="text-right">
+            <span class="font-arabic text-3xl font-bold text-emerald-700 bg-emerald-50 px-5 py-2 rounded-2xl border border-emerald-200 inline-block">
+              الْمُفْرَدَاتُ
+            </span>
+          </div>
+        </div>
+
+        <!-- Filter Kategori & Pencarian -->
+        <div class="mt-6 flex flex-col sm:flex-row gap-3 justify-between items-stretch sm:items-center">
+          <div class="flex flex-wrap gap-2" id="vocab-filters">
+            <button onclick="filterVocab('all')" class="vocab-filter-btn active px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white transition" data-cat="all">Semua (16)</button>
+            <button onclick="filterVocab('place')" class="vocab-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition" data-cat="place">Orang & Tempat</button>
+            <button onclick="filterVocab('goods')" class="vocab-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition" data-cat="goods">Makanan & Barang</button>
+            <button onclick="filterVocab('action')" class="vocab-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition" data-cat="action">Harga, Kata Kerja & Sifat</button>
+          </div>
+          <div class="relative sm:w-64">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3"></i>
+            <input type="text" id="vocab-search" oninput="renderVocabGrid()" placeholder="Cari arti / kata Arab..." class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+          </div>
+        </div>
+
+        <!-- Grid Kartu Kosakata -->
+        <div id="vocab-grid" class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Diisi otomatis oleh JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 4: MATERI TEKS BACAAN (النَّصُّ الْقِرَائِيُّ)
+    ====================================================================== -->
+    <section id="sec-reading" class="page-section hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Maharah Qira'ah</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-1">Materi Teks Bacaan</h2>
+            <p class="text-sm text-slate-500 mt-1">Dengarkan audio bacaan, klik kosakata yang ditandai untuk melihat artinya, lalu jawab latihan.</p>
+          </div>
+          <span class="font-arabic text-3xl font-bold text-emerald-700 bg-emerald-50 px-5 py-2 rounded-2xl border border-emerald-200">
+            النَّصُّ الْقِرَائِيُّ
+          </span>
+        </div>
+
+        <!-- Pilihan 3 Teks Bacaan -->
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3" id="reading-tabs">
+          <button onclick="selectReadingText(0)" id="rtab-0" class="p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50 text-left transition">
+            <span class="text-[11px] font-bold uppercase text-emerald-700">Teks 1 • Dasar</span>
+            <p class="font-arabic text-xl font-bold text-slate-900 mt-0.5">التَّسَوُّقُ فِي السُّوقِ</p>
+            <p class="text-xs text-slate-600 mt-0.5">Berbelanja di Pasar</p>
+          </button>
+          <button onclick="selectReadingText(1)" id="rtab-1" class="p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-emerald-300 text-left transition">
+            <span class="text-[11px] font-bold uppercase text-amber-600">Teks 2 • Menengah</span>
+            <p class="font-arabic text-xl font-bold text-slate-900 mt-0.5">شِرَاءُ الْفَوَاكِهِ</p>
+            <p class="text-xs text-slate-600 mt-0.5">Membeli Buah-buahan</p>
+          </button>
+          <button onclick="selectReadingText(2)" id="rtab-2" class="p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-emerald-300 text-left transition">
+            <span class="text-[11px] font-bold uppercase text-sky-600">Teks 3 • Terapan</span>
+            <p class="font-arabic text-xl font-bold text-slate-900 mt-0.5">فِي مَتْجَرِ الْمَلَابِسِ</p>
+            <p class="text-xs text-slate-600 mt-0.5">Di Toko Pakaian</p>
+          </button>
+        </div>
+
+        <!-- Area Tampilan Teks Aktif -->
+        <div id="reading-content-area" class="mt-6 space-y-6">
+          <!-- Diisi dinamis oleh JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 5: FITUR INTERAKTIF MEMAHAMI TEKS
+    ====================================================================== -->
+    <section id="sec-comprehension" class="page-section hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Eksplorasi Teks</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-1">Aktivitas Interaktif Memahami Teks</h2>
+            <p class="text-sm text-slate-500 mt-1">Latih kemampuan analisis teks dengan 4 jenis aktivitas pemahaman bacaan.</p>
+          </div>
+          <span class="font-arabic text-2xl font-bold text-emerald-700 bg-emerald-50 px-4 py-2 rounded-2xl border border-emerald-200">
+            تَدْرِيبَاتُ الْفَهْمِ
+          </span>
+        </div>
+
+        <!-- 4 Sub-Tab Aktivitas -->
+        <div class="mt-6 flex flex-wrap gap-2 border-b border-slate-100 pb-4">
+          <button onclick="switchCompTab('info')" id="ctab-info" class="comp-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white transition">
+            A. Menemukan Informasi (5W+1H)
+          </button>
+          <button onclick="switchCompTab('meaning')" id="ctab-meaning" class="comp-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+            B. Arti Kosakata Kontekstual
+          </button>
+          <button onclick="switchCompTab('tf')" id="ctab-tf" class="comp-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+            C. Benar atau Salah (صَحِيح / خَطَأ)
+          </button>
+          <button onclick="switchCompTab('fill')" id="ctab-fill" class="comp-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+            D. Melengkapi Kalimat
+          </button>
+        </div>
+
+        <!-- Konten Sub-Tab Aktivitas -->
+        <div id="comp-workspace" class="mt-6">
+          <!-- Diisi dinamis oleh JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 6: GAME EDUKASI (لُعْبَةٌ تَعْلِيمِيَّةٌ)
+    ====================================================================== -->
+    <section id="sec-games" class="page-section hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Belajar Sambil Bermain</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-1">Game Edukasi Bahasa Arab</h2>
+            <p class="text-sm text-slate-500 mt-1">Pilih permainan, atur batas waktu, dan kumpulkan skor tertinggi!</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="bg-amber-50 border border-amber-200 px-4 py-2 rounded-2xl text-right">
+              <span class="text-[11px] font-bold text-amber-700 block">Total Skor Game</span>
+              <span id="total-game-score-display" class="text-xl font-extrabold text-amber-600">0 Poin</span>
+            </div>
+            <span class="font-arabic text-2xl font-bold text-emerald-700 bg-emerald-50 px-4 py-2 rounded-2xl border border-emerald-200 hidden sm:inline-block">
+              لُعْبَةٌ تَعْلِيمِيَّةٌ
+            </span>
+          </div>
+        </div>
+
+        <!-- Pengaturan Waktu & Pilihan 4 Game -->
+        <div class="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+          <div class="flex items-center gap-2.5">
+            <span class="text-lg">⏱️</span>
+            <label for="game-timer-setting" class="text-sm font-bold text-slate-700">Batas Waktu Permainan:</label>
+            <select id="game-timer-setting" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="60">60 Detik (Cepat)</option>
+              <option value="90" selected>90 Detik (Normal)</option>
+              <option value="120">120 Detik (Santai)</option>
+              <option value="0">Tanpa Batas Waktu</option>
+            </select>
+          </div>
+          <div class="text-xs text-slate-500 font-medium">
+            💡 Tip: Setiap jawaban benar menambah skor dan kombo!
+          </div>
+        </div>
+
+        <!-- Kartu Pilihan 4 Mini Game -->
+        <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="game-selector-cards">
+          <button onclick="startMiniGame(1)" class="p-4 rounded-2xl border-2 border-slate-200 hover:border-emerald-500 bg-white hover:bg-emerald-50/40 text-left transition group">
+            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-2.5 group-hover:scale-110 transition">🃏</div>
+            <span class="text-[11px] font-bold text-emerald-600 uppercase">Game 1</span>
+            <h3 class="font-bold text-slate-800 text-sm mt-0.5">Mencocokkan Kosakata</h3>
+            <p class="text-xs text-slate-500 mt-1">Pasangkan kata Arab dengan arti Bahasa Indonesia.</p>
+          </button>
+
+          <button onclick="startMiniGame(2)" class="p-4 rounded-2xl border-2 border-slate-200 hover:border-amber-500 bg-white hover:bg-amber-50/40 text-left transition group">
+            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-2.5 group-hover:scale-110 transition">🖼️</div>
+            <span class="text-[11px] font-bold text-amber-600 uppercase">Game 2</span>
+            <h3 class="font-bold text-slate-800 text-sm mt-0.5">Tebak Gambar Kosakata</h3>
+            <p class="text-xs text-slate-500 mt-1">Baca & dengar kata Arab, lalu pilih gambar yang sesuai.</p>
+          </button>
+
+          <button onclick="startMiniGame(3)" class="p-4 rounded-2xl border-2 border-slate-200 hover:border-sky-500 bg-white hover:bg-sky-50/40 text-left transition group">
+            <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-xl mb-2.5 group-hover:scale-110 transition">🧩</div>
+            <span class="text-[11px] font-bold text-sky-600 uppercase">Game 3</span>
+            <h3 class="font-bold text-slate-800 text-sm mt-0.5">Susun Kalimat Arab</h3>
+            <p class="text-xs text-slate-500 mt-1">Susun potongan kata acak menjadi kalimat sempurna.</p>
+          </button>
+
+          <button onclick="startMiniGame(4)" class="p-4 rounded-2xl border-2 border-slate-200 hover:border-purple-500 bg-white hover:bg-purple-50/40 text-left transition group">
+            <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xl mb-2.5 group-hover:scale-110 transition">🕵️</div>
+            <span class="text-[11px] font-bold text-purple-600 uppercase">Game 4</span>
+            <h3 class="font-bold text-slate-800 text-sm mt-0.5">Detektif Informasi Teks</h3>
+            <p class="text-xs text-slate-500 mt-1">Temukan fakta dari kutipan teks belanja secepat mungkin.</p>
+          </button>
+        </div>
+
+        <!-- Arena Permainan -->
+        <div id="game-arena" class="mt-6 rounded-3xl border-2 border-dashed border-slate-200 bg-slate-50/60 p-6 min-h-[280px] flex flex-col justify-center items-center text-center">
+          <div class="text-4xl mb-3">🎮</div>
+          <h3 class="font-bold text-slate-700 text-lg">Pilih Salah Satu Game di Atas untuk Mulai Bermain!</h3>
+          <p class="text-xs text-slate-500 max-w-md mt-1">Setiap permainan dilengkapi penghitung waktu, skor otomatis, efek suara, dan pesan motivasi.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 7: SIMULASI PASAR VIRTUAL (السُّوقُ الِافْتِرَاضِيُّ)
+    ====================================================================== -->
+    <section id="sec-market" class="page-section hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Simulasi Kontekstual</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-1">Simulasi Pasar Virtual</h2>
+            <p class="text-sm text-slate-500 mt-1">Kunjungi kios, klik barang untuk membaca deskripsi & harga dalam Bahasa Arab, lalu selesaikan Misi Belanja!</p>
+          </div>
+          <span class="font-arabic text-3xl font-bold text-emerald-700 bg-emerald-50 px-5 py-2 rounded-2xl border border-emerald-200">
+            السُّوقُ الِافْتِرَاضِيُّ
+          </span>
+        </div>
+
+        <!-- Navigasi Kios Pasar -->
+        <div class="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3" id="market-stall-tabs">
+          <!-- Diisi oleh JS -->
+        </div>
+
+        <!-- Area Utama Pasar Virtual: Etalase Barang & Kartu Detail -->
+        <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Etalase Kios (7 Kolom) -->
+          <div class="lg:col-span-7 bg-gradient-to-b from-amber-50/70 to-emerald-50/40 rounded-3xl p-5 border border-amber-200/80">
+            <div id="market-stall-banner" class="mb-4 p-4 rounded-2xl bg-emerald-800 text-white flex items-center justify-between">
+              <!-- Info kios aktif -->
+            </div>
+            <div id="market-items-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <!-- Daftar produk kios -->
+            </div>
+          </div>
+
+          <!-- Detail Produk & Keranjang (5 Kolom) -->
+          <div class="lg:col-span-5 space-y-4">
+            <div id="market-product-detail" class="bg-white rounded-3xl p-5 border-2 border-emerald-200 shadow-sm">
+              <!-- Detail item yang diklik -->
+            </div>
+
+            <!-- Keranjang Belanja Mini -->
+            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
+              <div class="flex items-center justify-between mb-2">
+                <h4 class="font-bold text-sm text-slate-800 flex items-center gap-1.5">
+                  <span>🛒</span> Keranjang Belanja (<span id="cart-count">0</span>)
+                </h4>
+                <button onclick="clearVirtualCart()" class="text-xs text-rose-600 hover:underline font-semibold">Kosongkan</button>
+              </div>
+              <div id="cart-items-list" class="text-xs text-slate-500 space-y-1 max-h-28 overflow-y-auto">
+                <p class="italic">Belum ada barang di keranjang.</p>
+              </div>
+              <div class="mt-2 pt-2 border-t border-slate-200 flex justify-between items-center text-xs font-bold text-slate-800">
+                <span>Total Belanja:</span>
+                <span id="cart-total-price" class="text-emerald-700 text-sm">Rp 0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Misi Pemahaman Membaca di Pasar Virtual -->
+        <div class="mt-8 bg-amber-50/70 rounded-3xl p-6 border border-amber-200">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-lg font-extrabold text-slate-800 flex items-center gap-2">
+                <span>🎯</span> Misi Pemahaman Informasi Pasar
+              </h3>
+              <p class="text-xs text-slate-600">Baca label nama, harga, dan deskripsi produk di kios-kios di atas untuk menjawab 5 misi berikut!</p>
+            </div>
+            <span id="market-mission-score-badge" class="px-3.5 py-1.5 rounded-xl bg-amber-500 text-white text-xs font-bold self-start">
+              Skor Misi: 0 / 5
+            </span>
+          </div>
+          <div id="market-missions-list" class="space-y-4">
+            <!-- Diisi otomatis oleh JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 8: KUIS EVALUASI (الِاخْتِبَارُ - 15 SOAL)
+    ====================================================================== -->
+    <section id="sec-quiz" class="page-section hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-purple-600">Asesmen Akhir</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-1">Kuis Evaluasi Pembelajaran (15 Soal)</h2>
+            <p class="text-sm text-slate-500 mt-1">Jawab seluruh 15 soal dengan teliti, lalu klik tombol "Periksa & Lihat Nilai".</p>
+          </div>
+          <span class="font-arabic text-3xl font-bold text-purple-700 bg-purple-50 px-5 py-2 rounded-2xl border border-purple-200">
+            الِاخْتِبَارُ
+          </span>
+        </div>
+
+        <!-- Teks Referensi Singkat yang Bisa Dibuka/Tutup saat Kuis -->
+        <details class="mt-5 bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4">
+          <summary class="font-bold text-sm text-emerald-800 cursor-pointer flex items-center gap-2">
+            <span>📖 Klik untuk Membuka Teks Referensi Bacaan (Jika Diperlukan)</span>
+          </summary>
+          <div class="mt-3 pt-3 border-t border-emerald-200/70 space-y-3 text-sm">
+            <div class="bg-white p-3.5 rounded-xl border border-emerald-100">
+              <p class="font-bold text-xs text-emerald-700 mb-1">Teks 1: التَّسَوُّقُ فِي السُّوقِ</p>
+              <p class="font-arabic text-lg text-slate-800 leading-loose">
+                أَذْهَبُ إِلَى السُّوقِ مَعَ أُمِّي فِي الصَّبَاحِ. فِي السُّوقِ أَشْيَاءُ كَثِيرَةٌ. أَشْتَرِي التُّفَّاحَ وَالْمَوْزَ وَالْخُضْرَوَاتِ. أَسْأَلُ الْبَائِعَ عَنْ سِعْرِ الْفَوَاكِهِ. ثُمَّ أَدْفَعُ النُّقُودَ وَأَرْجِعُ إِلَى الْبَيْتِ مَعَ أُمِّي.
+              </p>
+            </div>
+            <div class="bg-white p-3.5 rounded-xl border border-emerald-100">
+              <p class="font-bold text-xs text-amber-700 mb-1">Teks 2: شِرَاءُ الْفَوَاكِهِ</p>
+              <p class="font-arabic text-lg text-slate-800 leading-loose">
+                يَدْخُلُ حَسَنٌ دُكَّانَ الْفَوَاكِهِ. يَقُولُ حَسَنٌ لِلْبَائِعِ: أُرِيدُ كِيلُو تُفَّاحٍ وَكِيلُو مَوْزٍ. سِعْرُ التُّفَّاحِ عِشْرُونَ أَلْفَ رُوبِيَّةٍ، وَسِعْرُ الْمَوْزِ خَمْسَةَ عَشَرَ أَلْفَ رُوبِيَّةٍ. السِّعْرُ رَخِيصٌ وَالْفَوَاكِهُ طَازَجَةٌ.
+              </p>
+            </div>
+          </div>
+        </details>
+
+        <!-- Ringkasan Skor Kuis (Muncul setelah submit) -->
+        <div id="quiz-result-banner" class="hidden mt-6 p-6 rounded-3xl bg-gradient-to-r from-purple-700 to-indigo-700 text-white shadow-lg">
+          <!-- Diisi dinamis setelah submit kuis -->
+        </div>
+
+        <!-- Daftar 15 Soal Kuis -->
+        <div id="quiz-questions-container" class="mt-6 space-y-5">
+          <!-- Diisi oleh JS -->
+        </div>
+
+        <!-- Tombol Aksi Kuis -->
+        <div class="mt-8 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+          <p id="quiz-answered-status" class="text-sm font-semibold text-slate-600">Terjawab: 0 / 15 Soal</p>
+          <div class="flex gap-3">
+            <button onclick="resetQuiz()" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+              🔄 Ulangi Kuis
+            </button>
+            <button onclick="submitQuiz()" class="px-6 py-3 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-sm shadow-lg shadow-purple-200 transition">
+              ✅ Periksa & Lihat Nilai
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 9: REFLEKSI PEMBELAJARAN (التَّأَمُّلُ الذَّاتِيُّ)
+    ====================================================================== -->
+    <section id="sec-reflection" class="page-section hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Evaluasi Diri</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-1">Refleksi Pembelajaran</h2>
+            <p class="text-sm text-slate-500 mt-1">Ungkapkan pengalaman belajarmu hari ini. Hasil refleksi akan ditampilkan di Halaman Hasil Belajar.</p>
+          </div>
+          <span class="font-arabic text-3xl font-bold text-teal-700 bg-teal-50 px-5 py-2 rounded-2xl border border-teal-200">
+            التَّأَمُّلُ الذَّاتِيُّ
+          </span>
+        </div>
+
+        <form onsubmit="saveReflection(event)" class="mt-6 space-y-5">
+          <!-- Pertanyaan 1 -->
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+            <label class="block font-bold text-sm text-slate-800 mb-2">
+              1. Apakah kamu memahami isi teks tentang belanja (السُّوقُ وَالتَّسَوُّقُ)?
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-3">
+              <label class="flex items-center gap-2 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-emerald-400">
+                <input type="radio" name="ref-q1-level" value="Sangat Memahami" required class="accent-emerald-600" />
+                <span class="text-xs font-semibold">😄 Sangat Memahami</span>
+              </label>
+              <label class="flex items-center gap-2 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-emerald-400">
+                <input type="radio" name="ref-q1-level" value="Cukup Memahami" class="accent-emerald-600" />
+                <span class="text-xs font-semibold">🙂 Cukup Memahami</span>
+              </label>
+              <label class="flex items-center gap-2 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-emerald-400">
+                <input type="radio" name="ref-q1-level" value="Perlu Belajar Lagi" class="accent-emerald-600" />
+                <span class="text-xs font-semibold">🤔 Perlu Belajar Lagi</span>
+              </label>
+            </div>
+            <input type="text" id="ref-q1-note" placeholder="Tuliskan penjelasan singkatmu di sini..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+
+          <!-- Pertanyaan 2 -->
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+            <label for="ref-q2" class="block font-bold text-sm text-slate-800 mb-2">
+              2. Kosakata Bahasa Arab apa saja yang paling mudah kamu ingat?
+            </label>
+            <textarea id="ref-q2" rows="2" required placeholder="Contoh: سُوقٌ (pasar), تُفَّاحٌ (apel), مَوْزٌ (pisang), أَشْتَرِي (saya membeli)..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+          </div>
+
+          <!-- Pertanyaan 3 -->
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+            <label for="ref-q3" class="block font-bold text-sm text-slate-800 mb-2">
+              3. Bagian mana yang masih sulit dipahami?
+            </label>
+            <textarea id="ref-q3" rows="2" required placeholder="Contoh: Membedakan kata kerja atau memahami angka harga dalam Bahasa Arab..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-teal-500"></textarea>
+          </div>
+
+          <!-- Pertanyaan 4 -->
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+            <label class="block font-bold text-sm text-slate-800 mb-2">
+              4. Apakah media pembelajaran interaktif ini membantu kamu memahami teks Bahasa Arab?
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-3">
+              <label class="flex items-center gap-2 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-emerald-400">
+                <input type="radio" name="ref-q4-level" value="Sangat Membantu" required class="accent-emerald-600" />
+                <span class="text-xs font-semibold">🌟 Sangat Membantu</span>
+              </label>
+              <label class="flex items-center gap-2 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-emerald-400">
+                <input type="radio" name="ref-q4-level" value="Cukup Membantu" class="accent-emerald-600" />
+                <span class="text-xs font-semibold">👍 Cukup Membantu</span>
+              </label>
+              <label class="flex items-center gap-2 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-emerald-400">
+                <input type="radio" name="ref-q4-level" value="Kurang Membantu" class="accent-emerald-600" />
+                <span class="text-xs font-semibold">💡 Kurang Membantu</span>
+              </label>
+            </div>
+            <input type="text" id="ref-q4-note" placeholder="Kesan atau saran untuk media pembelajaran ini..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+
+          <div class="flex flex-wrap justify-between items-center gap-3 pt-2">
+            <span id="ref-saved-status" class="text-xs font-semibold text-emerald-700"></span>
+            <button type="submit" class="px-6 py-3 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-md transition flex items-center gap-2">
+              <i data-lucide="save" class="w-4 h-4"></i>
+              <span>Simpan Refleksi & Lihat Hasil Belajar</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 10: HALAMAN HASIL BELAJAR (نَتَائِجُ التَّعَلُّمِ)
+    ====================================================================== -->
+    <section id="sec-report" class="page-section hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm print-only-card">
+        <!-- Kop Rapor -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b-2 border-emerald-600">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Laporan Capaian Peserta Didik</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-1">Halaman Hasil Belajar</h2>
+            <p class="text-xs text-slate-500 mt-1">Mata Pelajaran: Bahasa Arab Kelas X SMA/MA • Materi: السُّوقُ وَالتَّسَوُّقُ</p>
+          </div>
+          <div class="text-right">
+            <span class="font-arabic text-3xl font-bold text-emerald-700 block">نَتَائِجُ التَّعَلُّمِ</span>
+            <span id="report-date" class="text-xs text-slate-400"></span>
+          </div>
+        </div>
+
+        <!-- Identitas Siswa -->
+        <div class="mt-6 bg-emerald-50/70 border border-emerald-200 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-8 w-full">
+            <div>
+              <span class="text-[11px] font-bold uppercase text-emerald-700 block">Nama Siswa</span>
+              <span id="report-student-name" class="text-base font-extrabold text-slate-900">-</span>
+            </div>
+            <div>
+              <span class="text-[11px] font-bold uppercase text-emerald-700 block">Kelas</span>
+              <span id="report-student-class" class="text-base font-extrabold text-slate-900">-</span>
+            </div>
+            <div>
+              <span class="text-[11px] font-bold uppercase text-emerald-700 block">Nomor Absen</span>
+              <span id="report-student-absen" class="text-base font-extrabold text-slate-900">-</span>
+            </div>
+          </div>
+          <button onclick="openStudentModal()" class="no-print px-3.5 py-2 rounded-xl bg-white border border-emerald-300 text-emerald-700 text-xs font-bold hover:bg-emerald-100 shrink-0">
+            ✏️ Ubah Data
+          </button>
+        </div>
+
+        <!-- Kartu Rekap Nilai & Aktivitas -->
+        <div class="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50">
+            <span class="text-xs font-semibold text-slate-500 block">Nilai Kuis Evaluasi</span>
+            <span id="report-quiz-score" class="text-3xl font-extrabold text-purple-700 mt-1 block">0</span>
+            <span id="report-quiz-predicate" class="text-[11px] font-bold text-slate-500 mt-1 block">Belum dikerjakan</span>
+          </div>
+          <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50">
+            <span class="text-xs font-semibold text-slate-500 block">Skor Game Edukasi</span>
+            <span id="report-game-score" class="text-3xl font-extrabold text-amber-600 mt-1 block">0</span>
+            <span class="text-[11px] font-bold text-slate-500 mt-1 block">Akumulasi 4 Mini-Game</span>
+          </div>
+          <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50">
+            <span class="text-xs font-semibold text-slate-500 block">Misi Pasar Virtual</span>
+            <span id="report-market-score" class="text-3xl font-extrabold text-emerald-600 mt-1 block">0 / 5</span>
+            <span class="text-[11px] font-bold text-slate-500 mt-1 block">Pemahaman Label & Harga</span>
+          </div>
+          <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50">
+            <span class="text-xs font-semibold text-slate-500 block">Teks & Latihan</span>
+            <span id="report-reading-count" class="text-3xl font-extrabold text-sky-600 mt-1 block">0 / 3</span>
+            <span class="text-[11px] font-bold text-slate-500 mt-1 block">Teks Bacaan Selesai</span>
+          </div>
+        </div>
+
+        <!-- Ringkasan Refleksi Siswa -->
+        <div class="mt-6 p-5 rounded-2xl border border-slate-200 bg-white">
+          <h3 class="font-bold text-base text-slate-800 mb-3 flex items-center gap-2">
+            <span>📝</span> Ringkasan Refleksi Pembelajaran Siswa
+          </h3>
+          <div id="report-reflection-summary" class="space-y-2.5 text-sm text-slate-600">
+            <p class="italic text-slate-400">Belum ada data refleksi yang disimpan.</p>
+          </div>
+        </div>
+
+        <!-- Tombol Cetak & Reset -->
+        <div class="mt-8 pt-6 border-t border-slate-200 flex flex-wrap justify-between items-center gap-3 no-print">
+          <button onclick="confirmResetAllProgress()" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold border border-rose-200 transition">
+            🗑️ Reset Semua Progres
+          </button>
+          <button onclick="window.print()" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg shadow-emerald-200 flex items-center gap-2 transition">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span>Cetak / Simpan PDF Laporan Hasil Belajar</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       JAVASCRIPT LENGKAP: DATA, AUDIO ARAB, INTERAKTIVITAS, GAME, KUIS & RAPOR
+  ========================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. STATE & PENYIMPANAN LOKAL (localStorage)
+    // =========================================================================
+    const STORAGE_KEY = 'arabic_market_learning_x_v1';
+
+    let appState = {
+      student: { name: '', className: '', absen: '' },
+      vocabListened: [],
+      readingCompleted: [false, false, false],
+      compCompleted: { info: false, meaning: false, tf: false, fill: false },
+      gameTotalScore: 0,
+      marketMissionsSolved: [false, false, false, false, false],
+      quizResult: null, // { score, correctCount, answers: {} }
+      reflection: null
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          appState = { ...appState, ...JSON.parse(saved) };
+        }
+      } catch (e) {
+        console.warn('Gagal memuat state lokal:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        updateGlobalUI();
+      } catch (e) {
+        console.warn('Gagal menyimpan state lokal:', e);
+      }
+    }
+
+    // =========================================================================
+    // 2. AUDIO PELAFALAN ARAB (Web Speech API + Web Audio API Tone Fallback)
+    // =========================================================================
+    let audioCtx = null;
+
+    function playFeedbackTone(type = 'click') {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        const now = audioCtx.currentTime;
+        if (type === 'success') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+          osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+          osc.start(now);
+          osc.stop(now + 0.45);
+        } else if (type === 'error') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.setValueAtTime(190, now + 0.15);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, now);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+          osc.start(now);
+          osc.stop(now + 0.15);
+        }
+      } catch (e) {}
+    }
+
+    function speakArabic(text, onEndCallback = null) {
+      playFeedbackTone('click');
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'ar-SA';
+        utterance.rate = 0.85; // Sedikit perlahan agar jelas untuk siswa SMA pemula
+        
+        const voices = window.speechSynthesis.getVoices();
+        const arVoice = voices.find(v => v.lang.includes('ar'));
+        if (arVoice) utterance.voice = arVoice;
+
+        utterance.onend = () => {
+          if (onEndCallback) onEndCallback();
+        };
+        utterance.onerror = () => {
+          showToast('🔊 Pelafalan Arab diputar (Pastikan volume perangkat aktif).', '🔊');
+          if (onEndCallback) onEndCallback();
+        };
+
+        window.speechSynthesis.speak(utterance);
+      } else {
+        showToast('🔊 Browser tidak mendukung TTS Arab otomatis. Silakan baca harakat dengan cermat.', 'ℹ️');
+        if (onEndCallback) setTimeout(onEndCallback, 800);
+      }
+    }
+
+    // Toast Notification
+    let toastTimeout;
+    function showToast(msg, icon = '✨') {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-message').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      box.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.add('translate-y-24', 'opacity-0');
+      }, 3200);
+    }
+
+    // =========================================================================
+    // 3. DATA MATERI KOSAKATA (16 KOSAKATA LENGKAP SESUAI PROMPT)
+    // =========================================================================
+    const VOCAB_DATA = [
+      { id: 1, ar: 'سُوقٌ', latin: 'Sūqun', idMeaning: 'Pasar', cat: 'place', emoji: '🏪', exampleAr: 'أَذْهَبُ إِلَى السُّوقِ فِي الصَّبَاحِ.', exampleId: 'Saya pergi ke pasar pada pagi hari.' },
+      { id: 2, ar: 'بَائِعٌ', latin: "Bā'i'un", idMeaning: 'Penjual', cat: 'place', emoji: '🧑‍🌾', exampleAr: 'الْبَائِعُ يَبِيعُ الْفَوَاكِهَ الطَّازَجَةَ.', exampleId: 'Penjual itu menjual buah-buahan yang segar.' },
+      { id: 3, ar: 'مُشْتَرٍ', latin: 'Musytarin', idMeaning: 'Pembeli', cat: 'place', emoji: '🛍️', exampleAr: 'الْمُشْتَرِي يَسْأَلُ عَنِ السِّعْرِ.', exampleId: 'Pembeli itu bertanya tentang harga.' },
+      { id: 4, ar: 'مَتْجَرٌ', latin: 'Matjarun', idMeaning: 'Toko', cat: 'place', emoji: '🏬', exampleAr: 'هٰذَا مَتْجَرٌ كَبِيرٌ وَنَظِيفٌ.', exampleId: 'Ini adalah toko yang besar dan bersih.' },
+      { id: 5, ar: 'فَوَاكِهُ', latin: 'Fawākihu', idMeaning: 'Buah-buahan', cat: 'goods', emoji: '🍇', exampleAr: 'أُحِبُّ أَنْ آكُلَ الْفَوَاكِهَ كُلَّ يَوْمٍ.', exampleId: 'Saya suka makan buah-buahan setiap hari.' },
+      { id: 6, ar: 'خُضْرَوَاتٌ', latin: 'Khuḍrawātun', idMeaning: 'Sayuran', cat: 'goods', emoji: '🥬', exampleAr: 'تَشْتَرِي أُمِّي الْخُضْرَوَاتِ فِي السُّوقِ.', exampleId: 'Ibuku membeli sayuran di pasar.' },
+      { id: 7, ar: 'تُفَّاحٌ', latin: 'Tuffāḥun', idMeaning: 'Apel', cat: 'goods', emoji: '🍎', exampleAr: 'سِعْرُ التُّفَّاحِ عِشْرُونَ أَلْفَ رُوبِيَّةٍ.', exampleId: 'Harga apel itu dua puluh ribu rupiah.' },
+      { id: 8, ar: 'مَوْزٌ', latin: 'Mauzun', idMeaning: 'Pisang', cat: 'goods', emoji: '🍌', exampleAr: 'الْمَوْزُ الْأَصْفَرُ لَذِيذٌ جِدًّا.', exampleId: 'Pisang kuning itu sangat lezat.' },
+      { id: 9, ar: 'أَرُزٌّ', latin: 'Aruzzun', idMeaning: 'Beras', cat: 'goods', emoji: '🌾', exampleAr: 'نَشْتَرِي كِيسَ الْأَرُزِّ مِنَ الدُّكَّانِ.', exampleId: 'Kami membeli sekarung beras dari toko.' },
+      { id: 10, ar: 'خُبْزٌ', latin: 'Khubzun', idMeaning: 'Roti', cat: 'goods', emoji: '🍞', exampleAr: 'آكُلُ الْخُبْزَ مَعَ الْجُبْنِ صَبَاحًا.', exampleId: 'Saya makan roti dengan keju di pagi hari.' },
+      { id: 11, ar: 'سِعْرٌ', latin: "Si'run", idMeaning: 'Harga', cat: 'action', emoji: '🏷️', exampleAr: 'كَمْ سِعْرُ هٰذَا الْكِتَابِ؟', exampleId: 'Berapa harga buku ini?' },
+      { id: 12, ar: 'رُوبِيَّةٌ', latin: 'Rūbiyyatun', idMeaning: 'Rupiah', cat: 'action', emoji: '💵', exampleAr: 'ثَمَنُ الْقَلَمِ خَمْسَةُ آلَافِ رُوبِيَّةٍ.', exampleId: 'Harga pena itu lima ribu rupiah.' },
+      { id: 13, ar: 'أَشْتَرِي', latin: 'Asytarī', idMeaning: 'Saya membeli', cat: 'action', emoji: '🛒', exampleAr: 'أَشْتَرِي التُّفَّاحَ وَالْمَوْزَ.', exampleId: 'Saya membeli apel dan pisang.' },
+      { id: 14, ar: 'أُرِيدُ', latin: 'Urīdu', idMeaning: 'Saya ingin', cat: 'action', emoji: '🙋', exampleAr: 'أُرِيدُ أَنْ أَشْتَرِيَ خُبْزًا طَازَجًا.', exampleId: 'Saya ingin membeli roti yang segar.' },
+      { id: 15, ar: 'غَالٍ', latin: 'Ghālin', idMeaning: 'Mahal', cat: 'action', emoji: '💎', exampleAr: 'سِعْرُ هٰذَا الثَّوْبِ غَالٍ جِدًّا.', exampleId: 'Harga baju ini sangat mahal.' },
+      { id: 16, ar: 'رَخِيصٌ', latin: 'Rakhīṣun', idMeaning: 'Murah', cat: 'action', emoji: '🏷️✨', exampleAr: 'الْخُضْرَوَاتُ هُنَا سِعْرُهَا رَخِيصٌ.', exampleId: 'Sayuran di sini harganya murah.' }
+    ];
+
+    let currentVocabFilter = 'all';
+
+    function filterVocab(cat) {
+      currentVocabFilter = cat;
+      document.querySelectorAll('.vocab-filter-btn').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'vocab-filter-btn active px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white transition';
+        } else {
+          btn.className = 'vocab-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+        }
+      });
+      renderVocabGrid();
+    }
+
+    function playVocabAudio(id, text) {
+      speakArabic(text);
+      if (!appState.vocabListened.includes(id)) {
+        appState.vocabListened.push(id);
+        saveState();
+      }
+    }
+
+    function renderVocabGrid() {
+      const grid = document.getElementById('vocab-grid');
+      const search = (document.getElementById('vocab-search')?.value || '').toLowerCase();
+      
+      const filtered = VOCAB_DATA.filter(v => {
+        const matchCat = currentVocabFilter === 'all' || v.cat === currentVocabFilter;
+        const matchSearch = v.idMeaning.toLowerCase().includes(search) || v.latin.toLowerCase().includes(search) || v.ar.includes(search);
+        return matchCat && matchSearch;
+      });
+
+      grid.innerHTML = filtered.map(v => {
+        const isListened = appState.vocabListened.includes(v.id);
+        return `
+          <div class="bg-white rounded-2xl border ${isListened ? 'border-emerald-300 bg-emerald-50/20' : 'border-slate-200'} p-4 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="w-11 h-11 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-2xl">${v.emoji}</span>
+                <button onclick="playVocabAudio(${v.id}, '${v.ar}')" title="Dengarkan Pelafalan" class="p-2.5 rounded-xl bg-emerald-100 hover:bg-emerald-600 text-emerald-700 hover:text-white transition">
+                  <i data-lucide="volume-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <div class="text-center my-2 py-2 bg-slate-50 rounded-xl">
+                <p class="font-arabic text-3xl font-bold text-slate-900">${v.ar}</p>
+                <p class="text-[11px] text-slate-400 font-medium mt-0.5">${v.latin}</p>
+              </div>
+              <h4 class="text-center font-extrabold text-base text-emerald-800">${v.idMeaning}</h4>
+            </div>
+
+            <div class="mt-3 pt-3 border-t border-slate-100">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[10px] font-bold uppercase text-slate-400">Contoh Kalimat:</span>
+                <button onclick="speakArabic('${v.exampleAr}')" class="text-[11px] font-bold text-emerald-600 hover:underline flex items-center gap-1">
+                  <span>🔊 Dengar</span>
+                </button>
+              </div>
+              <p class="font-arabic text-base text-slate-800 leading-relaxed">${v.exampleAr}</p>
+              <p class="text-[11px] text-slate-500 mt-1 italic">"${v.exampleId}"</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 4. DATA & LOGIKA TEKS BACAAN (3 TEKS LENGKAP + AUDIO + LATIHAN)
+    // =========================================================================
+    const READING_TEXTS = [
+      {
+        id: 0,
+        titleAr: 'التَّسَوُّقُ فِي السُّوقِ',
+        titleId: 'Berbelanja di Pasar',
+        illustration: '🌅👩‍👦🍎🍌🥬',
+        keywords: {
+          'السُّوقِ': 'Pasar',
+          'أُمِّي': 'Ibuku',
+          'الصَّبَاحِ': 'Pagi hari',
+          'أَشْتَرِي': 'Saya membeli',
+          'التُّفَّاحَ': 'Apel',
+          'الْمَوْزَ': 'Pisang',
+          'الْخُضْرَوَاتِ': 'Sayuran',
+          'الْبَائِعَ': 'Penjual',
+          'سِعْرِ': 'Harga',
+          'الْفَوَاكِهِ': 'Buah-buahan',
+          'النُّقُودَ': 'Uang'
+        },
+        sentences: [
+          { ar: 'أَذْهَبُ إِلَى السُّوقِ مَعَ أُمِّي فِي الصَّبَاحِ.', id: 'Saya pergi ke pasar bersama ibuku pada pagi hari.' },
+          { ar: 'فِي السُّوقِ أَشْيَاءُ كَثِيرَةٌ.', id: 'Di pasar terdapat banyak sekali barang.' },
+          { ar: 'أَشْتَرِي التُّفَّاحَ وَالْمَوْزَ وَالْخُضْرَوَاتِ.', id: 'Saya membeli apel, pisang, dan sayuran.' },
+          { ar: 'أَسْأَلُ الْبَائِعَ عَنْ سِعْرِ الْفَوَاكِهِ.', id: 'Saya bertanya kepada penjual tentang harga buah-buahan.' },
+          { ar: 'ثُمَّ أَدْفَعُ النُّقُودَ وَأَرْجِعُ إِلَى الْبَيْتِ مَعَ أُمِّي.', id: 'Kemudian saya membayar uang dan pulang ke rumah bersama ibuku.' }
+        ],
+        quiz: [
+          { q: 'مَعَ مَنْ يَذْهَبُ الْكَاتِبُ إِلَى السُّوقِ؟ (Bersama siapa penulis pergi ke pasar?)', opts: ['مَعَ أَبِيهِ (Bersama ayahnya)', 'مَعَ أُمِّهِ (Bersama ibunya)', 'مَعَ صَدِيقِهِ (Bersama temannya)'], ans: 1 },
+          { q: 'مَتَى يَذْهَبُ إِلَى السُّوقِ؟ (Kapan ia pergi ke pasar?)', opts: ['فِي الصَّبَاحِ (Pada pagi hari)', 'فِي الْمَسَاءِ (Pada sore hari)', 'فِي اللَّيْلِ (Pada malam hari)'], ans: 0 },
+          { q: 'مَاذَا يَشْتَرِي مِنَ السُّوقِ؟ (Apa yang ia beli dari pasar?)', opts: ['الْمَلَابِسَ وَالْحِذَاءَ (Pakaian dan sepatu)', 'التُّفَّاحَ وَالْمَوْزَ وَالْخُضْرَوَاتِ (Apel, pisang, dan sayuran)', 'الْكُتُبَ وَالْأَقْلَامَ (Buku dan pena)'], ans: 1 }
+        ]
+      },
+      {
+        id: 1,
+        titleAr: 'شِرَاءُ الْفَوَاكِهِ',
+        titleId: 'Membeli Buah-buahan',
+        illustration: '🧑‍🌾🍎🍌💵✨',
+        keywords: {
+          'حَسَنٌ': 'Hasan (nama tokoh)',
+          'دُكَّانَ': 'Kios / Toko kecil',
+          'الْفَوَاكِهِ': 'Buah-buahan',
+          'لِلْبَائِعِ': 'Kepada penjual',
+          'أُرِيدُ': 'Saya ingin',
+          'تُفَّاحٍ': 'Apel',
+          'مَوْزٍ': 'Pisang',
+          'سِعْرُ': 'Harga',
+          'رُوبِيَّةٍ': 'Rupiah',
+          'رَخِيصٌ': 'Murah',
+          'طَازَجَةٌ': 'Segar'
+        },
+        sentences: [
+          { ar: 'يَدْخُلُ حَسَنٌ دُكَّانَ الْفَوَاكِهِ.', id: 'Hasan masuk ke kios buah-buahan.' },
+          { ar: 'يَقُولُ حَسَنٌ لِلْبَائِعِ: أُرِيدُ كِيلُو تُفَّاحٍ وَكِيلُو مَوْزٍ.', id: 'Hasan berkata kepada penjual: "Saya ingin sekilo apel dan sekilo pisang."' },
+          { ar: 'سِعْرُ التُّفَّاحِ عِشْرُونَ أَلْفَ رُوبِيَّةٍ، وَسِعْرُ الْمَوْزِ خَمْسَةَ عَشَرَ أَلْفَ رُوبِيَّةٍ.', id: 'Harga apel dua puluh ribu rupiah, dan harga pisang lima belas ribu rupiah.' },
+          { ar: 'السِّعْرُ رَخِيصٌ وَالْفَوَاكِهُ طَازَجَةٌ.', id: 'Harganya murah dan buah-buahannya segar.' },
+          { ar: 'يَدْفَعُ حَسَنٌ خَمْسَةً وَثَلَاثِينَ أَلْفَ رُوبِيَّةٍ لِلْبَائِعِ.', id: 'Hasan membayar tiga puluh lima ribu rupiah kepada penjual.' }
+        ],
+        quiz: [
+          { q: 'كَمْ سِعْرُ كِيلُو التُّفَّاحِ؟ (Berapa harga sekilo apel?)', opts: ['١٥.٠٠٠ رُوبِيَّةٍ (15.000 Rupiah)', '٢٠.٠٠٠ رُوبِيَّةٍ (20.000 Rupiah)', '٣٥.٠٠٠ رُوبِيَّةٍ (35.000 Rupiah)'], ans: 1 },
+          { q: 'كَيْفَ سِعْرُ الْفَوَاكِهِ فِي الدُّكَّانِ؟ (Bagaimana harga buah di kios itu?)', opts: ['غَالٍ جِدًّا (Sangat mahal)', 'رَخِيصٌ (Murah)', 'قَدِيمٌ (Lama)'], ans: 1 },
+          { q: 'كَمْ يَدْفَعُ حَسَنٌ لِلْبَائِعِ؟ (Berapa total yang dibayar Hasan?)', opts: ['٣٥.٠٠٠ رُوبِيَّةٍ (35.000 Rupiah)', '٢٥.٠٠٠ رُوبِيَّةٍ (25.000 Rupiah)', '٤٠.٠٠٠ رُوبِيَّةٍ (40.000 Rupiah)'], ans: 0 }
+        ]
+      },
+      {
+        id: 2,
+        titleAr: 'فِي مَتْجَرِ الْمَلَابِسِ',
+        titleId: 'Di Toko Pakaian',
+        illustration: '🏬👕🧥💎🏷️',
+        keywords: {
+          'فَاطِمَةُ': 'Fatimah',
+          'مَتْجَرِ': 'Toko',
+          'الْمَلَابِسِ': 'Pakaian',
+          'تُشَاهِدُ': 'Ia melihat-lihat',
+          'قَمِيصًا': 'Kemeja',
+          'أَبْيَضَ': 'Putih',
+          'غَالٍ': 'Mahal',
+          'رَخِيصٌ': 'Murah',
+          'تَشْتَرِي': 'Ia membeli'
+        },
+        sentences: [
+          { ar: 'تَذْهَبُ فَاطِمَةُ إِلَى مَتْجَرِ الْمَلَابِسِ يَوْمَ الْأَحَدِ.', id: 'Fatimah pergi ke toko pakaian pada hari Minggu.' },
+          { ar: 'تُشَاهِدُ فَاطِمَةُ قَمِيصًا أَبْيَضَ جَمِيلًا.', id: 'Fatimah melihat sebuah kemeja putih yang bagus.' },
+          { ar: 'سِعْرُ الْقَمِيصِ الْأَوَّلِ مِائَةُ أَلْفِ رُوبِيَّةٍ، هٰذَا السِّعْرُ غَالٍ.', id: 'Harga kemeja pertama seratus ribu rupiah, harga ini mahal.' },
+          { ar: 'ثُمَّ تَجِدُ قَمِيصًا آخَرَ سِعْرُهُ سَبْعُونَ أَلْفَ رُوبِيَّةٍ، هٰذَا رَخِيصٌ.', id: 'Kemudian ia menemukan kemeja lain harganya tujuh puluh ribu rupiah, ini murah.' },
+          { ar: 'تَشْتَرِي فَاطِمَةُ الْقَمِيصَ الرَّخِيصَ بِسُرُورٍ.', id: 'Fatimah membeli kemeja yang murah itu dengan senang hati.' }
+        ],
+        quiz: [
+          { q: 'أَيْنَ تَذْهَبُ فَاطِمَةُ يَوْمَ الْأَحَدِ؟ (Ke mana Fatimah pergi pada hari Minggu?)', opts: ['إِلَى سُوقِ الْخُضْرَوَاتِ (Ke pasar sayur)', 'إِلَى مَتْجَرِ الْمَلَابِسِ (Ke toko pakaian)', 'إِلَى الْمَدْرَسَةِ (Ke sekolah)'], ans: 1 },
+          { q: 'لِمَاذَا لَا تَشْتَرِي فَاطِمَةُ الْقَمِيصَ الْأَوَّلَ؟ (Mengapa Fatimah tidak membeli kemeja pertama?)', opts: ['لِأَنَّ سِعْرَهُ غَالٍ (Karena harganya mahal)', 'لِأَنَّهُ صَغِيرٌ (Karena kecil)', 'لِأَنَّهُ قَدِيمٌ (Karena lama)'], ans: 0 },
+          { q: 'كَمْ سِعْرُ الْقَمِيصِ الَّذِي تَشْتَرِيهِ فَاطِمَةُ؟ (Berapa harga kemeja yang dibeli Fatimah?)', opts: ['١٠٠.٠٠٠ رُوبِيَّةٍ (100.000 Rupiah)', '٧٠.٠٠٠ رُوبِيَّةٍ (70.000 Rupiah)', '٥٠.٠٠٠ رُوبِيَّةٍ (50.000 Rupiah)'], ans: 1 }
+        ]
+      }
+    ];
+
+    let activeReadingIdx = 0;
+    let showTranslation = true;
+    let isReadingAudioPlaying = false;
+
+    function formatArabicWithHighlights(sentenceAr, keywords) {
+      let result = sentenceAr;
+      Object.entries(keywords).forEach(([word, meaning]) => {
+        if (result.includes(word)) {
+          result = result.replace(
+            word,
+            `<span class="vocab-highlight" onclick="showToast('📖 ${word} = ${meaning}', '💡')" title="Klik untuk arti: ${meaning}">${word}</span>`
+          );
+        }
+      });
+      return result;
+    }
+
+    function selectReadingText(idx) {
+      activeReadingIdx = idx;
+      window.speechSynthesis?.cancel();
+      isReadingAudioPlaying = false;
+
+      [0, 1, 2].forEach(i => {
+        const btn = document.getElementById(`rtab-${i}`);
+        if (i === idx) {
+          btn.className = 'p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50 text-left transition shadow-sm';
+        } else {
+          btn.className = 'p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-emerald-300 text-left transition';
+        }
+      });
+
+      renderActiveReading();
+    }
+
+    function renderActiveReading() {
+      const textObj = READING_TEXTS[activeReadingIdx];
+      const container = document.getElementById('reading-content-area');
+
+      const sentencesHtml = textObj.sentences.map((s, sIdx) => `
+        <div id="read-sentence-${sIdx}" class="p-3.5 rounded-2xl border border-slate-100 bg-slate-50/70 transition-all">
+          <div class="flex items-start justify-between gap-3">
+            <button onclick="speakArabic('${s.ar}')" class="p-2 rounded-xl bg-white border border-slate-200 hover:bg-emerald-600 hover:text-white text-emerald-700 shrink-0 mt-1" title="Putar kalimat ini">
+              <i data-lucide="volume-2" class="w-4 h-4"></i>
+            </button>
+            <p class="font-arabic text-2xl sm:text-3xl text-slate-900 text-right flex-1 leading-loose">
+              ${formatArabicWithHighlights(s.ar, textObj.keywords)}
+            </p>
+          </div>
+          <p class="reading-translation-line text-xs sm:text-sm text-emerald-800 font-medium mt-2 pl-11 ${showTranslation ? '' : 'hidden'}">
+            🇮🇩 ${s.id}
+          </p>
+        </div>
+      `).join('');
+
+      const quizHtml = textObj.quiz.map((qItem, qIdx) => `
+        <div class="p-4 rounded-2xl bg-white border border-slate-200">
+          <p class="font-bold text-sm text-slate-800 mb-3">${qIdx + 1}. <span class="font-arabic text-lg">${qItem.q}</span></p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            ${qItem.opts.map((opt, oIdx) => `
+              <button onclick="checkReadingInlineQuiz(${activeReadingIdx}, ${qIdx}, ${oIdx}, this)" class="rq-btn-${qIdx} p-3 rounded-xl border border-slate-200 hover:border-emerald-400 text-left text-xs font-semibold transition">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <p id="rq-feedback-${qIdx}" class="text-xs font-bold mt-2 hidden"></p>
+        </div>
+      `).join('');
+
+      container.innerHTML = `
+        <!-- Header & Kontrol Teks -->
+        <div class="bg-gradient-to-r from-emerald-50 to-amber-50 rounded-3xl p-5 border border-emerald-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-white shadow-sm border border-amber-200 flex items-center justify-center text-2xl shrink-0">
+              ${textObj.illustration.slice(0, 4)}
+            </div>
+            <div>
+              <h3 class="font-arabic text-2xl sm:text-3xl font-bold text-emerald-900">${textObj.titleAr}</h3>
+              <p class="text-sm font-bold text-slate-600">${textObj.titleId}</p>
+              <span class="text-[11px] text-amber-700 font-semibold">💡 Klik kata yang bergaris putus-putus kuning untuk melihat artinya!</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button onclick="playFullReadingText()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm">
+              <i data-lucide="play" class="w-4 h-4"></i>
+              <span>Dengarkan Teks</span>
+            </button>
+            <button onclick="replayFullReadingText()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              <span>Ulangi Audio</span>
+            </button>
+            <button onclick="toggleReadingTranslation()" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-bold flex items-center gap-1.5">
+              <i data-lucide="languages" class="w-4 h-4"></i>
+              <span>${showTranslation ? 'Sembunyikan Terjemahan' : 'Tampilkan Terjemahan'}</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Daftar Kalimat Bacaan -->
+        <div class="space-y-3">
+          ${sentencesHtml}
+        </div>
+
+        <!-- Latihan Pemahaman Singkat Teks Ini -->
+        <div class="bg-slate-50 rounded-3xl p-5 sm:p-6 border border-slate-200 space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 class="font-extrabold text-base text-slate-800 flex items-center gap-2">
+              <span>✍️</span> Latihan Pemahaman Teks ${activeReadingIdx + 1}
+            </h4>
+            <span class="text-xs font-semibold text-emerald-700">Jawab langsung di bawah ini</span>
+          </div>
+          ${quizHtml}
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    function toggleReadingTranslation() {
+      showTranslation = !showTranslation;
+      renderActiveReading();
+    }
+
+    function playFullReadingText() {
+      const textObj = READING_TEXTS[activeReadingIdx];
+      window.speechSynthesis?.cancel();
+      isReadingAudioPlaying = true;
+
+      let idx = 0;
+      function speakNextSentence() {
+        document.querySelectorAll('[id^="read-sentence-"]').forEach(el => el.classList.remove('sentence-active'));
+        if (!isReadingAudioPlaying || idx >= textObj.sentences.length) {
+          isReadingAudioPlaying = false;
+          if (!appState.readingCompleted[activeReadingIdx]) {
+            appState.readingCompleted[activeReadingIdx] = true;
+            saveState();
+          }
+          return;
+        }
+        const el = document.getElementById(`read-sentence-${idx}`);
+        if (el) el.classList.add('sentence-active');
+        
+        const currentSentence = textObj.sentences[idx].ar;
+        idx++;
+        speakArabic(currentSentence, () => {
+          setTimeout(speakNextSentence, 350);
+        });
+      }
+      speakNextSentence();
+    }
+
+    function replayFullReadingText() {
+      playFullReadingText();
+    }
+
+    function checkReadingInlineQuiz(textIdx, qIdx, optIdx, btnEl) {
+      const qItem = READING_TEXTS[textIdx].quiz[qIdx];
+      const fb = document.getElementById(`rq-feedback-${qIdx}`);
+      document.querySelectorAll(`.rq-btn-${qIdx}`).forEach(b => {
+        b.classList.remove('bg-emerald-100', 'border-emerald-500', 'bg-rose-100', 'border-rose-500');
+      });
+
+      fb.classList.remove('hidden');
+      if (optIdx === qItem.ans) {
+        btnEl.classList.add('bg-emerald-100', 'border-emerald-500');
+        fb.textContent = '✅ Benar! Jawabanmu sesuai dengan isi teks bacaan.';
+        fb.className = 'text-xs font-bold mt-2 text-emerald-700';
+        playFeedbackTone('success');
+        appState.readingCompleted[textIdx] = true;
+        saveState();
+      } else {
+        btnEl.classList.add('bg-rose-100', 'border-rose-500');
+        fb.textContent = '❌ Kurang tepat. Perhatikan kembali kalimat dalam teks bacaan di atas!';
+        fb.className = 'text-xs font-bold mt-2 text-rose-600';
+        playFeedbackTone('error');
+      }
+    }
+
+    // =========================================================================
+    // 5. FITUR INTERAKTIF MEMAHAMI TEKS (4 AKTIVITAS)
+    // =========================================================================
+    let activeCompTab = 'info';
+
+    function switchCompTab(tab) {
+      activeCompTab = tab;
+      ['info', 'meaning', 'tf', 'fill'].forEach(t => {
+        const btn = document.getElementById(`ctab-${t}`);
+        if (t === tab) {
+          btn.className = 'comp-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white transition';
+        } else {
+          btn.className = 'comp-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+        }
+      });
+      renderCompWorkspace();
+    }
+
+    function renderCompWorkspace() {
+      const ws = document.getElementById('comp-workspace');
+
+      if (activeCompTab === 'info') {
+        // A. Membaca dan Menemukan Informasi (5W+1H)
+        const infoQuestions = [
+          { label: '1. Siapa tokoh utama dalam teks pertama (التَّسَوُّقُ فِي السُّوقِ)?', opts: ['Penulis dan Ibunya', 'Hasan dan Penjual', 'Fatimah dan Ayahnya'], ans: 0 },
+          { label: '2. Di mana peristiwa pada teks pertama terjadi?', opts: ['Di Toko Pakaian (مَتْجَرِ الْمَلَابِسِ)', 'Di Pasar (فِي السُّوقِ)', 'Di Kantin Sekolah'], ans: 1 },
+          { label: '3. Kapan aktivitas belanja pada teks pertama dilakukan?', opts: ['Pada malam hari (فِي اللَّيْلِ)', 'Pada sore hari (فِي الْمَسَاءِ)', 'Pada pagi hari (فِي الصَّبَاحِ)'], ans: 2 },
+          { label: '4. Barang apa saja yang dibeli pada teks pertama?', opts: ['Apel, pisang, dan sayuran', 'Kemeja putih dan sepatu', 'Roti dan beras'], ans: 0 },
+          { label: '5. Berapa harga 1 kg apel pada teks kedua (شِرَاءُ الْفَوَاكِهِ)?', opts: ['15.000 Rupiah', '20.000 Rupiah', '35.000 Rupiah'], ans: 1 },
+          { label: '6. Mengapa Fatimah memilih kemeja kedua pada teks ketiga?', opts: ['Karena warnanya merah', 'Karena harganya murah (70.000 Rupiah)', 'Karena kemeja pertama sudah habis'], ans: 1 }
+        ];
+
+        ws.innerHTML = `
+          <div class="space-y-4">
+            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-900">
+              <strong>Petunjuk:</strong> Temukan informasi penting (Siapa, Di mana, Kapan, Apa, Berapa, Mengapa) berdasarkan ketiga teks bacaan yang telah dipelajari.
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${infoQuestions.map((item, idx) => `
+                <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/50">
+                  <p class="font-bold text-sm text-slate-800 mb-2.5">${item.label}</p>
+                  <div class="space-y-2">
+                    ${item.opts.map((opt, oIdx) => `
+                      <button onclick="checkCompInfo(${idx}, ${oIdx}, ${item.ans}, this)" class="cinfo-btn-${idx} w-full text-left px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-emerald-400 text-xs font-semibold transition">
+                        ${opt}
+                      </button>
+                    `).join('')}
+                  </div>
+                  <p id="cinfo-fb-${idx}" class="text-xs font-bold mt-2 hidden"></p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (activeCompTab === 'meaning') {
+        // B. Mencari Arti Kosakata Kontekstual
+        const contextItems = [
+          {
+            sentence: 'أَسْأَلُ الْبَائِعَ عَنْ <span class="underline decoration-amber-500 font-bold text-emerald-700">سِعْرِ</span> الْفَوَاكِهِ.',
+            question: 'Apa arti kata yang bergaris bawah sesuai konteks kalimat tersebut?',
+            opts: ['Warna', 'Harga', 'Rasa'],
+            ans: 1
+          },
+          {
+            sentence: 'هٰذَا السِّعْرُ <span class="underline decoration-amber-500 font-bold text-emerald-700">غَالٍ</span>، فَتَشْتَرِي قَمِيصًا آخَرَ.',
+            question: 'Kata (غَالٍ) dalam konteks kalimat di atas bermakna...',
+            opts: ['Mahal', 'Murah', 'Rusak'],
+            ans: 0
+          },
+          {
+            sentence: 'ثُمَّ <span class="underline decoration-amber-500 font-bold text-emerald-700">أَدْفَعُ النُّقُودَ</span> وَأَرْجِعُ إِلَى الْبَيْتِ.',
+            question: 'Ungkapan (أَدْفَعُ النُّقُودَ) dalam aktivitas belanja artinya...',
+            opts: ['Saya memilih barang', 'Saya membawa keranjang', 'Saya membayar uang'],
+            ans: 2
+          }
+        ];
+
+        ws.innerHTML = `
+          <div class="space-y-4">
+            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-900">
+              <strong>Petunjuk:</strong> Perhatikan kalimat Bahasa Arab di bawah ini, lalu tentukan arti kosakata yang ditandai sesuai konteks kalimatnya.
+            </div>
+            ${contextItems.map((item, idx) => `
+              <div class="p-5 rounded-2xl border border-slate-200 bg-white shadow-sm">
+                <p class="font-arabic text-2xl text-slate-900 mb-2">${item.sentence}</p>
+                <p class="text-xs sm:text-sm font-bold text-slate-700 mb-3">${idx + 1}. ${item.question}</p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  ${item.opts.map((opt, oIdx) => `
+                    <button onclick="checkCompMeaning(${idx}, ${oIdx}, ${item.ans}, this)" class="cmean-btn-${idx} p-3 rounded-xl border border-slate-200 hover:border-emerald-400 text-xs font-bold transition">
+                      ${opt}
+                    </button>
+                  `).join('')}
+                </div>
+                <p id="cmean-fb-${idx}" class="text-xs font-bold mt-2 hidden"></p>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (activeCompTab === 'tf') {
+        // C. Menentukan Informasi Benar atau Salah
+        const tfStatements = [
+          {
+            stmtAr: 'يَذْهَبُ الْكَاتِبُ إِلَى السُّوقِ فِي الْمَسَاءِ.',
+            stmtId: 'Penulis pergi ke pasar pada sore hari.',
+            isTrue: false,
+            explanation: 'Salah (خَطَأٌ). Dalam teks pertama disebutkan: أَذْهَبُ إِلَى السُّوقِ مَعَ أُمِّي فِي الصَّبَاحِ (pada pagi hari).'
+          },
+          {
+            stmtAr: 'سِعْرُ كِيلُو الْمَوْزِ خَمْسَةَ عَشَرَ أَلْفَ رُوبِيَّةٍ.',
+            stmtId: 'Harga sekilo pisang adalah lima belas ribu rupiah.',
+            isTrue: true,
+            explanation: 'Benar (صَحِيحٌ). Dalam teks kedua disebutkan: سِعْرُ الْمَوْزِ خَمْسَةَ عَشَرَ أَلْفَ رُوبِيَّةٍ (15.000 Rupiah).'
+          },
+          {
+            stmtAr: 'تَشْتَرِي فَاطِمَةُ الْقَمِيصَ الَّذِي سِعْرُهُ مِائَةُ أَلْفِ رُوبِيَّةٍ.',
+            stmtId: 'Fatimah membeli kemeja yang harganya seratus ribu rupiah.',
+            isTrue: false,
+            explanation: 'Salah (خَطَأٌ). Kemeja seharga 100.000 Rupiah terlalu mahal (غَالٍ), sehingga Fatimah membeli kemeja seharga 70.000 Rupiah (سَبْعُونَ أَلْفَ رُوبِيَّةٍ).'
+          },
+          {
+            stmtAr: 'الْفَوَاكِهُ فِي دُكَّانِ الْفَوَاكِهِ طَازَجَةٌ وَسِعْرُهَا رَخِيصٌ.',
+            stmtId: 'Buah-buahan di kios buah segar dan harganya murah.',
+            isTrue: true,
+            explanation: 'Benar (صَحِيحٌ). Sesuai kalimat: السِّعْرُ رَخِيصٌ وَالْفَوَاكِهُ طَازَجَةٌ.'
+          }
+        ];
+
+        ws.innerHTML = `
+          <div class="space-y-4">
+            <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 text-xs sm:text-sm text-sky-900">
+              <strong>Petunjuk:</strong> Baca setiap pernyataan berikut dan tentukan apakah pernyataan tersebut <strong>Benar (صَحِيحٌ)</strong> atau <strong>Salah (خَطَأٌ)</strong> berdasarkan teks bacaan.
+            </div>
+            ${tfStatements.map((item, idx) => `
+              <div class="p-5 rounded-2xl border border-slate-200 bg-white">
+                <p class="font-arabic text-2xl text-slate-900">${item.stmtAr}</p>
+                <p class="text-xs text-slate-500 mt-1 mb-3">"${item.stmtId}"</p>
+                <div class="flex gap-3">
+                  <button onclick="checkCompTF(${idx}, true, ${item.isTrue}, '${item.explanation.replace(/'/g, "\\'")}', this)" class="ctf-btn-${idx} px-5 py-2.5 rounded-xl border-2 border-slate-200 hover:border-emerald-500 text-xs font-bold transition">
+                    ✅ صَحِيحٌ (Benar)
+                  </button>
+                  <button onclick="checkCompTF(${idx}, false, ${item.isTrue}, '${item.explanation.replace(/'/g, "\\'")}', this)" class="ctf-btn-${idx} px-5 py-2.5 rounded-xl border-2 border-slate-200 hover:border-rose-500 text-xs font-bold transition">
+                    ❌ خَطَأٌ (Salah)
+                  </button>
+                </div>
+                <div id="ctf-fb-${idx}" class="mt-3 p-3 rounded-xl text-xs font-semibold hidden"></div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (activeCompTab === 'fill') {
+        // D. Melengkapi Kalimat
+        const fillItems = [
+          {
+            before: 'أَشْتَرِي التُّفَّاحَ وَالْمَوْزَ وَ',
+            after: 'فِي السُّوقِ.',
+            hint: 'Saya membeli apel, pisang, dan ... di pasar.',
+            opts: ['الْخُضْرَوَاتِ', 'الْمَدْرَسَةِ', 'الْكُرْسِيِّ'],
+            ans: 'الْخُضْرَوَاتِ'
+          },
+          {
+            before: 'يَقُولُ حَسَنٌ لِلْبَائِعِ:',
+            after: 'كِيلُو تُفَّاحٍ وَكِيلُو مَوْزٍ.',
+            hint: 'Hasan berkata kepada penjual: "... sekilo apel dan sekilo pisang."',
+            opts: ['أَرْجِعُ', 'أُرِيدُ', 'أَنَامُ'],
+            ans: 'أُرِيدُ'
+          },
+          {
+            before: 'تَذْهَبُ فَاطِمَةُ إِلَى',
+            after: 'يَوْمَ الْأَحَدِ.',
+            hint: 'Fatimah pergi ke ... pada hari Minggu.',
+            opts: ['مَتْجَرِ الْمَلَابِسِ', 'الْمُسْتَشْفَى', 'الْمَطَارِ'],
+            ans: 'مَتْجَرِ الْمَلَابِسِ'
+          }
+        ];
+
+        ws.innerHTML = `
+          <div class="space-y-4">
+            <div class="p-4 rounded-2xl bg-purple-50 border border-purple-200 text-xs sm:text-sm text-purple-900">
+              <strong>Petunjuk:</strong> Klik kata yang tepat untuk melengkapi bagian rumpang (kosong) pada kalimat di bawah ini.
+            </div>
+            ${fillItems.map((item, idx) => `
+              <div class="p-5 rounded-2xl border border-slate-200 bg-white">
+                <p class="font-arabic text-2xl sm:text-3xl text-slate-900 leading-loose">
+                  ${item.before}
+                  <span id="cfill-slot-${idx}" class="inline-block min-w-[110px] text-center px-3 py-0.5 mx-1 rounded-xl bg-amber-100 border-2 border-dashed border-amber-400 text-amber-800 font-bold">......</span>
+                  ${item.after}
+                </p>
+                <p class="text-xs text-slate-500 mt-1 mb-3">${item.hint}</p>
+                <div class="flex flex-wrap gap-2">
+                  ${item.opts.map(opt => `
+                    <button onclick="checkCompFill(${idx}, '${opt}', '${item.ans}')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-emerald-600 hover:text-white font-arabic text-lg font-bold transition">
+                      ${opt}
+                    </button>
+                  `).join('')}
+                </div>
+                <p id="cfill-fb-${idx}" class="text-xs font-bold mt-2 hidden"></p>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+    }
+
+    function checkCompInfo(idx, chosen, ans, btn) {
+      const fb = document.getElementById(`cinfo-fb-${idx}`);
+      document.querySelectorAll(`.cinfo-btn-${idx}`).forEach(b => b.classList.remove('bg-emerald-100', 'border-emerald-500', 'bg-rose-100', 'border-rose-500'));
+      fb.classList.remove('hidden');
+      if (chosen === ans) {
+        btn.classList.add('bg-emerald-100', 'border-emerald-500');
+        fb.textContent = '✅ Tepat sekali!';
+        fb.className = 'text-xs font-bold mt-2 text-emerald-700';
+        playFeedbackTone('success');
+        appState.compCompleted.info = true;
+        saveState();
+      } else {
+        btn.classList.add('bg-rose-100', 'border-rose-500');
+        fb.textContent = '❌ Belum tepat, coba periksa kembali isi bacaan!';
+        fb.className = 'text-xs font-bold mt-2 text-rose-600';
+        playFeedbackTone('error');
+      }
+    }
+
+    function checkCompMeaning(idx, chosen, ans, btn) {
+      const fb = document.getElementById(`cmean-fb-${idx}`);
+      document.querySelectorAll(`.cmean-btn-${idx}`).forEach(b => b.classList.remove('bg-emerald-100', 'border-emerald-500', 'bg-rose-100', 'border-rose-500'));
+      fb.classList.remove('hidden');
+      if (chosen === ans) {
+        btn.classList.add('bg-emerald-100', 'border-emerald-500');
+        fb.textContent = '✅ Benar! Kamu berhasil memahami makna kata dari konteks kalimat.';
+        fb.className = 'text-xs font-bold mt-2 text-emerald-700';
+        playFeedbackTone('success');
+        appState.compCompleted.meaning = true;
+        saveState();
+      } else {
+        btn.classList.add('bg-rose-100', 'border-rose-500');
+        fb.textContent = '❌ Kurang tepat, perhatikan kata-kata sebelum dan sesudahnya.';
+        fb.className = 'text-xs font-bold mt-2 text-rose-600';
+        playFeedbackTone('error');
+      }
+    }
+
+    function checkCompTF(idx, chosenBool, actualBool, explanation, btn) {
+      const fb = document.getElementById(`ctf-fb-${idx}`);
+      document.querySelectorAll(`.ctf-btn-${idx}`).forEach(b => b.classList.remove('bg-emerald-100', 'border-emerald-500', 'bg-rose-100', 'border-rose-500'));
+      fb.classList.remove('hidden');
+      if (chosenBool === actualBool) {
+        btn.classList.add('bg-emerald-100', 'border-emerald-500');
+        fb.innerHTML = `✅ <strong>Jawabanmu Benar!</strong> Pembahasan: ${explanation}`;
+        fb.className = 'mt-3 p-3 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200';
+        playFeedbackTone('success');
+        appState.compCompleted.tf = true;
+        saveState();
+      } else {
+        btn.classList.add('bg-rose-100', 'border-rose-500');
+        fb.innerHTML = `❌ <strong>Kurang Tepat.</strong> Pembahasan: ${explanation}`;
+        fb.className = 'mt-3 p-3 rounded-xl text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200';
+        playFeedbackTone('error');
+      }
+    }
+
+    function checkCompFill(idx, chosenWord, ansWord) {
+      const slot = document.getElementById(`cfill-slot-${idx}`);
+      const fb = document.getElementById(`cfill-fb-${idx}`);
+      slot.textContent = chosenWord;
+      fb.classList.remove('hidden');
+      if (chosenWord === ansWord) {
+        slot.className = 'inline-block px-3 py-0.5 mx-1 rounded-xl bg-emerald-100 border-2 border-emerald-500 text-emerald-800 font-bold';
+        fb.textContent = '✅ Sempurna! Kalimat sudah lengkap dan benar.';
+        fb.className = 'text-xs font-bold mt-2 text-emerald-700';
+        speakArabic(chosenWord);
+        playFeedbackTone('success');
+        appState.compCompleted.fill = true;
+        saveState();
+      } else {
+        slot.className = 'inline-block px-3 py-0.5 mx-1 rounded-xl bg-rose-100 border-2 border-rose-500 text-rose-800 font-bold';
+        fb.textContent = '❌ Kata tersebut belum sesuai konteks kalimat. Coba pilih kata lain!';
+        fb.className = 'text-xs font-bold mt-2 text-rose-600';
+        playFeedbackTone('error');
+      }
+    }
+
+    // =========================================================================
+    // 6. GAME EDUKASI (4 MINI-GAME INTERAKTIF DENGAN TIMER & SKOR)
+    // =========================================================================
+    let gameInterval = null;
+    let gameTimeLeft = 0;
+    let currentGameScore = 0;
+
+    function startMiniGame(gameNum) {
+      clearInterval(gameInterval);
+      const timerSetting = parseInt(document.getElementById('game-timer-setting').value, 10);
+      gameTimeLeft = timerSetting;
+      currentGameScore = 0;
+
+      if (timerSetting > 0) {
+        gameInterval = setInterval(() => {
+          gameTimeLeft--;
+          const timerEl = document.getElementById('active-game-timer');
+          if (timerEl) timerEl.textContent = `${gameTimeLeft}s`;
+          if (gameTimeLeft <= 0) {
+            clearInterval(gameInterval);
+            finishMiniGame(gameNum, 'Waktu Habis!');
+          }
+        }, 1000);
+      }
+
+      if (gameNum === 1) renderGame1Matching();
+      else if (gameNum === 2) renderGame2GuessImage();
+      else if (gameNum === 3) renderGame3ArrangeSentence();
+      else if (gameNum === 4) renderGame4TextDetective();
+    }
+
+    function getGameTopBar(title, subtitle) {
+      const timerVal = gameTimeLeft > 0 ? `${gameTimeLeft}s` : '∞';
+      return `
+        <div class="w-full flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-200 text-left">
+          <div>
+            <h3 class="font-extrabold text-lg text-slate-800">${title}</h3>
+            <p class="text-xs text-slate-500">${subtitle}</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="px-3.5 py-1.5 rounded-xl bg-amber-100 text-amber-800 text-xs font-extrabold">
+              Skor: <span id="active-game-score">${currentGameScore}</span>
+            </div>
+            <div class="px-3.5 py-1.5 rounded-xl bg-sky-100 text-sky-800 text-xs font-extrabold">
+              ⏱️ <span id="active-game-timer">${timerVal}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function finishMiniGame(gameNum, reason = 'Permainan Selesai!') {
+      clearInterval(gameInterval);
+      appState.gameTotalScore += currentGameScore;
+      saveState();
+
+      const motivations = [
+        'مُمْتَازٌ! (Luar Biasa!) Semangat belajarmu sangat menginspirasi!',
+        'أَحْسَنْتَ! (Bagus Sekali!) Terus latih kemampuan membaca Bahasa Arabmu!',
+        'بَارَكَ اللهُ فِيكَ! Langkah kecil hari ini adalah kunci kefasihanmu!'
+      ];
+      const msg = motivations[Math.floor(Math.random() * motivations.length)];
+
+      const arena = document.getElementById('game-arena');
+      arena.innerHTML = `
+        <div class="py-6 max-w-md mx-auto space-y-4">
+          <div class="text-5xl animate-bounce">🏆</div>
+          <h3 class="text-2xl font-extrabold text-slate-800">${reason}</h3>
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+            <span class="text-xs font-bold uppercase text-emerald-700 block">Skor Kamu di Sesi Ini</span>
+            <span class="text-4xl font-extrabold text-emerald-600">${currentGameScore} Poin</span>
+          </div>
+          <p class="text-sm font-semibold text-amber-700 bg-amber-50 p-3 rounded-xl border border-amber-200">
+            ✨ ${msg}
+          </p>
+          <button onclick="startMiniGame(${gameNum})" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md">
+            🔄 Main Lagi
+          </button>
+        </div>
+      `;
+    }
+
+    // GAME 1: Mencocokkan Kosakata Arab & Artinya
+    let g1SelectedAr = null;
+    let g1MatchedIds = [];
+
+    function renderGame1Matching() {
+      g1SelectedAr = null;
+      g1MatchedIds = [];
+      const sample = [...VOCAB_DATA].sort(() => 0.5 - Math.random()).slice(0, 6);
+      const shuffledId = [...sample].sort(() => 0.5 - Math.random());
+
+      const arena = document.getElementById('game-arena');
+      arena.innerHTML = `
+        ${getGameTopBar('🃏 Game 1: Mencocokkan Kosakata', 'Klik kata Bahasa Arab di kanan, lalu klik artinya di kiri.')}
+        <div class="w-full grid grid-cols-2 gap-4 sm:gap-6">
+          <div class="space-y-2.5">
+            <p class="text-xs font-bold text-slate-400 uppercase">Arti Bahasa Indonesia</p>
+            ${shuffledId.map(item => `
+              <button id="g1-id-${item.id}" onclick="selectG1Id(${item.id})" class="w-full p-3.5 rounded-xl bg-white border-2 border-slate-200 hover:border-emerald-400 font-bold text-sm text-slate-700 transition">
+                ${item.idMeaning}
+              </button>
+            `).join('')}
+          </div>
+          <div class="space-y-2.5">
+            <p class="text-xs font-bold text-slate-400 uppercase">Kosakata Arab</p>
+            ${sample.map(item => `
+              <button id="g1-ar-${item.id}" onclick="selectG1Ar(${item.id}, '${item.ar}')" class="w-full p-3 rounded-xl bg-white border-2 border-slate-200 hover:border-amber-400 font-arabic text-xl font-bold text-slate-900 transition">
+                ${item.ar}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectG1Ar(id, arText) {
+      if (g1MatchedIds.includes(id)) return;
+      g1SelectedAr = id;
+      speakArabic(arText);
+      document.querySelectorAll('[id^="g1-ar-"]').forEach(el => {
+        if (!el.disabled) el.classList.remove('border-amber-500', 'bg-amber-50');
+      });
+      document.getElementById(`g1-ar-${id}`).classList.add('border-amber-500', 'bg-amber-50');
+    }
+
+    function selectG1Id(id) {
+      if (g1MatchedIds.includes(id)) return;
+      if (!g1SelectedAr) {
+        showToast('Klik kata Bahasa Arab terlebih dahulu!', '👉');
+        return;
+      }
+      if (g1SelectedAr === id) {
+        g1MatchedIds.push(id);
+        currentGameScore += 20;
+        document.getElementById('active-game-score').textContent = currentGameScore;
+        playFeedbackTone('success');
+
+        const arBtn = document.getElementById(`g1-ar-${id}`);
+        const idBtn = document.getElementById(`g1-id-${id}`);
+        arBtn.disabled = true;
+        idBtn.disabled = true;
+        arBtn.className = 'w-full p-3 rounded-xl bg-emerald-100 border-2 border-emerald-500 font-arabic text-xl font-bold text-emerald-800 opacity-75';
+        idBtn.className = 'w-full p-3.5 rounded-xl bg-emerald-100 border-2 border-emerald-500 font-bold text-sm text-emerald-800 opacity-75';
+        g1SelectedAr = null;
+
+        if (g1MatchedIds.length === 6) {
+          setTimeout(() => finishMiniGame(1, 'Semua Pasangan Cocok!'), 500);
+        }
+      } else {
+        playFeedbackTone('error');
+        showToast('Pasangan belum cocok, coba lagi!', '❌');
+      }
+    }
+
+    // GAME 2: Tebak Gambar Berdasarkan Kosakata
+    let g2Round = 0;
+    let g2Questions = [];
+
+    function renderGame2GuessImage() {
+      g2Round = 0;
+      g2Questions = [...VOCAB_DATA].sort(() => 0.5 - Math.random()).slice(0, 5);
+      showG2Round();
+    }
+
+    function showG2Round() {
+      if (g2Round >= g2Questions.length) {
+        finishMiniGame(2, 'Tantangan Tebak Gambar Selesai!');
+        return;
+      }
+      const target = g2Questions[g2Round];
+      const distractors = VOCAB_DATA.filter(v => v.id !== target.id).sort(() => 0.5 - Math.random()).slice(0, 3);
+      const options = [target, ...distractors].sort(() => 0.5 - Math.random());
+
+      const arena = document.getElementById('game-arena');
+      arena.innerHTML = `
+        ${getGameTopBar(`🖼️ Game 2: Tebak Gambar (${g2Round + 1}/5)`, 'Pilih gambar ilustrasi yang sesuai dengan kosakata Arab berikut.')}
+        <div class="my-3 flex flex-col items-center">
+          <div class="px-8 py-4 rounded-3xl bg-white border-2 border-emerald-300 shadow-sm flex items-center gap-4">
+            <span class="font-arabic text-4xl font-bold text-slate-900">${target.ar}</span>
+            <button onclick="speakArabic('${target.ar}')" class="p-2.5 rounded-xl bg-emerald-100 text-emerald-700 hover:bg-emerald-600 hover:text-white transition">
+              🔊
+            </button>
+          </div>
+        </div>
+        <div class="w-full max-w-lg grid grid-cols-2 gap-3 mt-3">
+          ${options.map(opt => `
+            <button onclick="answerG2(${opt.id === target.id})" class="p-5 rounded-2xl bg-white border-2 border-slate-200 hover:border-amber-400 hover:bg-amber-50/40 transition flex flex-col items-center gap-1">
+              <span class="text-4xl">${opt.emoji}</span>
+              <span class="text-xs font-bold text-slate-600 mt-1">${opt.idMeaning}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+      speakArabic(target.ar);
+    }
+
+    function answerG2(isCorrect) {
+      if (isCorrect) {
+        currentGameScore += 25;
+        playFeedbackTone('success');
+        showToast('Benar! +25 Poin', '✅');
+      } else {
+        playFeedbackTone('error');
+        showToast('Kurang tepat!', '❌');
+      }
+      g2Round++;
+      showG2Round();
+    }
+
+    // GAME 3: Susun Kata Menjadi Kalimat Arab yang Benar
+    const G3_SENTENCES = [
+      { words: ['أَذْهَبُ', 'إِلَى', 'السُّوقِ', 'فِي', 'الصَّبَاحِ'], meaning: 'Saya pergi ke pasar pada pagi hari.' },
+      { words: ['أَشْتَرِي', 'التُّفَّاحَ', 'وَالْمَوْزَ', 'وَالْخُضْرَوَاتِ'], meaning: 'Saya membeli apel, pisang, dan sayuran.' },
+      { words: ['سِعْرُ', 'التُّفَّاحِ', 'عِشْرُونَ', 'أَلْفَ', 'رُوبِيَّةٍ'], meaning: 'Harga apel dua puluh ribu rupiah.' }
+    ];
+    let g3Idx = 0;
+    let g3Built = [];
+    let g3Pool = [];
+
+    function renderGame3ArrangeSentence() {
+      g3Idx = 0;
+      setupG3Round();
+    }
+
+    function setupG3Round() {
+      if (g3Idx >= G3_SENTENCES.length) {
+        finishMiniGame(3, 'Semua Kalimat Berhasil Disusun!');
+        return;
+      }
+      g3Built = [];
+      g3Pool = [...G3_SENTENCES[g3Idx].words].sort(() => 0.5 - Math.random());
+      renderG3Board();
+    }
+
+    function renderG3Board() {
+      const target = G3_SENTENCES[g3Idx];
+      const arena = document.getElementById('game-arena');
+      arena.innerHTML = `
+        ${getGameTopBar(`🧩 Game 3: Susun Kalimat (${g3Idx + 1}/3)`, 'Klik kata-kata acak di bawah untuk menyusun kalimat dari kanan ke kiri.')}
+        <p class="text-xs font-bold text-emerald-700 mb-3">Arti Target: "${target.meaning}"</p>
+        
+        <!-- Area Susunan Kalimat (RTL) -->
+        <div dir="rtl" class="w-full min-h-[68px] p-3.5 rounded-2xl bg-white border-2 border-dashed border-emerald-400 flex flex-wrap items-center justify-center gap-2 mb-4">
+          ${g3Built.length === 0 ? '<span class="text-xs text-slate-400 font-sans">Klik kata di bawah untuk menyusun kalimat...</span>' : ''}
+          ${g3Built.map((w, i) => `
+            <button onclick="removeG3Word(${i})" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-arabic text-xl font-bold shadow-sm hover:bg-rose-600 transition" title="Klik untuk membatalkan">
+              ${w}
+            </button>
+          `).join('')}
+        </div>
+
+        <!-- Pilihan Kata Acak -->
+        <div dir="rtl" class="flex flex-wrap justify-center gap-2.5 mb-4">
+          ${g3Pool.map((w, i) => `
+            <button onclick="pickG3Word(${i})" class="px-4 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-slate-900 font-arabic text-xl font-bold transition">
+              ${w}
+            </button>
+          `).join('')}
+        </div>
+
+        <button onclick="checkG3Sentence()" class="px-6 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow">
+          ✅ Periksa Susunan Kalimat
+        </button>
+      `;
+    }
+
+    function pickG3Word(poolIdx) {
+      const word = g3Pool.splice(poolIdx, 1)[0];
+      g3Built.push(word);
+      speakArabic(word);
+      renderG3Board();
+    }
+
+    function removeG3Word(builtIdx) {
+      const word = g3Built.splice(builtIdx, 1)[0];
+      g3Pool.push(word);
+      renderG3Board();
+    }
+
+    function checkG3Sentence() {
+      const targetStr = G3_SENTENCES[g3Idx].words.join(' ');
+      const userStr = g3Built.join(' ');
+      if (userStr === targetStr) {
+        currentGameScore += 35;
+        playFeedbackTone('success');
+        speakArabic(targetStr);
+        showToast('Susunan Kalimat Benar! +35 Poin', '🎉');
+        g3Idx++;
+        setTimeout(setupG3Round, 900);
+      } else {
+        playFeedbackTone('error');
+        showToast('Urutan kata belum tepat. Klik kata di kotak atas untuk mengulang.', '❌');
+      }
+    }
+
+    // GAME 4: Detektif Informasi Teks
+    const G4_CLUES = [
+      {
+        snippet: 'يَدْخُلُ حَسَنٌ دُكَّانَ الْفَوَاكِهِ. يَقُولُ: أُرِيدُ كِيلُو تُفَّاحٍ وَكِيلُو مَوْزٍ.',
+        q: 'Siapa nama pembeli dalam kutipan teks di atas?',
+        opts: ['حَسَنٌ (Hasan)', 'فَاطِمَةُ (Fatimah)', 'أَحْمَدُ (Ahmad)'],
+        ans: 0
+      },
+      {
+        snippet: 'سِعْرُ الْقَمِيصِ الْأَوَّلِ مِائَةُ أَلْفِ رُوبِيَّةٍ، هٰذَا السِّعْرُ غَالٍ.',
+        q: 'Bagaimana sifat harga kemeja pertama menurut teks?',
+        opts: ['رَخِيصٌ (Murah)', 'غَالٍ (Mahal)', 'صَغِيرٌ (Kecil)'],
+        ans: 1
+      },
+      {
+        snippet: 'ثُمَّ أَدْفَعُ النُّقُودَ وَأَرْجِعُ إِلَى الْبَيْتِ مَعَ أُمِّي.',
+        q: 'Apa yang dilakukan tokoh setelah membayar uang?',
+        opts: ['Tidur di pasar', 'Pulang ke rumah bersama ibunya', 'Pergi ke sekolah'],
+        ans: 1
+      }
+    ];
+    let g4Idx = 0;
+
+    function renderGame4TextDetective() {
+      g4Idx = 0;
+      showG4Round();
+    }
+
+    function showG4Round() {
+      if (g4Idx >= G4_CLUES.length) {
+        finishMiniGame(4, 'Kasus Detektif Teks Tuntas!');
+        return;
+      }
+      const item = G4_CLUES[g4Idx];
+      const arena = document.getElementById('game-arena');
+      arena.innerHTML = `
+        ${getGameTopBar(`🕵️ Game 4: Detektif Informasi Teks (${g4Idx + 1}/3)`, 'Baca bukti teks berikut dengan cepat dan temukan jawabannya!')}
+        <div class="w-full max-w-xl p-4 rounded-2xl bg-amber-50 border border-amber-200 mb-4">
+          <p class="font-arabic text-2xl text-slate-900 leading-loose">${item.snippet}</p>
+        </div>
+        <p class="font-bold text-sm text-slate-800 mb-3">${item.q}</p>
+        <div class="w-full max-w-xl grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          ${item.opts.map((opt, idx) => `
+            <button onclick="answerG4(${idx === item.ans})" class="p-3.5 rounded-xl bg-white border-2 border-slate-200 hover:border-purple-500 text-xs font-bold transition">
+              ${opt}
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function answerG4(isCorrect) {
+      if (isCorrect) {
+        currentGameScore += 35;
+        playFeedbackTone('success');
+        showToast('Analisis Tepat! +35 Poin', '🕵️');
+      } else {
+        playFeedbackTone('error');
+        showToast('Kurang tepat, baca petunjuk teksnya!', '❌');
+      }
+      g4Idx++;
+      showG4Round();
+    }
+
+    // =========================================================================
+    // 7. SIMULASI PASAR VIRTUAL (السُّوقُ الِافْتِرَاضِيُّ)
+    // =========================================================================
+    const VIRTUAL_MARKET_DATA = [
+      {
+        id: 'fruits',
+        nameAr: 'دُكَّانُ الْفَوَاكِهِ',
+        nameId: 'Kios Buah-buahan',
+        icon: '🍎',
+        vendor: 'الْبَائِعُ: عَمُّ يُوسُفَ (Paman Yusuf)',
+        items: [
+          { id: 'f1', nameAr: 'تُفَّاحٌ أَحْمَرُ', nameId: 'Apel Merah', emoji: '🍎', priceNum: 20000, priceAr: 'عِشْرُونَ أَلْفَ رُوبِيَّةٍ', descAr: 'تُفَّاحٌ طَازَجٌ وَلَذِيذٌ، سِعْرُهُ رَخِيصٌ.', descId: 'Apel segar dan lezat, harganya murah.' },
+          { id: 'f2', nameAr: 'مَوْزٌ أَصْفَرُ', nameId: 'Pisang Kuning', emoji: '🍌', priceNum: 15000, priceAr: 'خَمْسَةَ عَشَرَ أَلْفَ رُوبِيَّةٍ', descAr: 'مَوْزٌ حُلْوٌ مِنَ الْمَزْرَعَةِ مُبَاشَرَةً.', descId: 'Pisang manis langsung dari kebun.' },
+          { id: 'f3', nameAr: 'عِنَبٌ طَازَجٌ', nameId: 'Anggur Segar', emoji: '🍇', priceNum: 35000, priceAr: 'خَمْسَةٌ وَثَلَاثُونَ أَلْفَ رُوبِيَّةٍ', descAr: 'عِنَبٌ جَمِيلٌ وَلٰكِنَّ سِعْرَهُ غَالٍ قَلِيلًا.', descId: 'Anggur bagus namun harganya agak mahal.' }
+        ]
+      },
+      {
+        id: 'veggies',
+        nameAr: 'دُكَّانُ الْخُضْرَوَاتِ وَالْأَرُزِّ',
+        nameId: 'Kios Sayur & Beras',
+        icon: '🥬',
+        vendor: 'الْبَائِعَةُ: خَالَةُ زَيْنَبَ (Bibi Zainab)',
+        items: [
+          { id: 'v1', nameAr: 'خُضْرَوَاتٌ طَازَجَةٌ', nameId: 'Sayuran Hijau', emoji: '🥬', priceNum: 8000, priceAr: 'ثَمَانِيَةُ آلَافِ رُوبِيَّةٍ', descAr: 'خُضْرَوَاتٌ صِحِّيَّةٌ وَسِعْرُهَا رَخِيصٌ جِدًّا.', descId: 'Sayuran sehat dan harganya sangat murah.' },
+          { id: 'v2', nameAr: 'أَرُزٌّ أَبْيَضُ', nameId: 'Beras Putih (1 Kg)', emoji: '🌾', priceNum: 14000, priceAr: 'أَرْبَعَةَ عَشَرَ أَلْفَ رُوبِيَّةٍ', descAr: 'أَرُزٌّ نَظِيفٌ وَجَيِّدٌ لِلطَّعَامِ الْيَوْمِيِّ.', descId: 'Beras bersih dan bagus untuk makanan sehari-hari.' },
+          { id: 'v3', nameAr: 'جَزَرٌ أَحْمَرُ', nameId: 'Wortel Segar', emoji: '🥕', priceNum: 10000, priceAr: 'عَشَرَةُ آلَافِ رُوبِيَّةٍ', descAr: 'جَزَرٌ مُفِيدٌ لِصِحَّةِ الْعَيْنِ.', descId: 'Wortel bermanfaat untuk kesehatan mata.' }
+        ]
+      },
+      {
+        id: 'bakery',
+        nameAr: 'مَتْجَرُ الْخُبْزِ',
+        nameId: 'Toko Roti',
+        icon: '🍞',
+        vendor: 'الْبَائِعُ: أُسْتَاذُ عُمَرُ (Pak Umar)',
+        items: [
+          { id: 'b1', nameAr: 'خُبْزٌ طَازَجٌ', nameId: 'Roti Tawar Segar', emoji: '🍞', priceNum: 12000, priceAr: 'اِثْنَا عَشَرَ أَلْفَ رُوبِيَّةٍ', descAr: 'خُبْزٌ سَاخِنٌ مِنَ الْفُرْنِ فِي الصَّبَاحِ.', descId: 'Roti hangat dari oven di pagi hari.' },
+          { id: 'b2', nameAr: 'كَعْكٌ لَذِيذٌ', nameId: 'Kue Manis', emoji: '🥐', priceNum: 18000, priceAr: 'ثَمَانِيَةَ عَشَرَ أَلْفَ رُوبِيَّةٍ', descAr: 'كَعْكٌ حُلْوٌ مَعَ الشَّايِ أَوِ الْقَهْوَةِ.', descId: 'Kue manis cocok bersama teh atau kopi.' }
+        ]
+      },
+      {
+        id: 'clothes',
+        nameAr: 'مَتْجَرُ الْمَلَابِسِ',
+        nameId: 'Toko Pakaian',
+        icon: '👕',
+        vendor: 'الْبَائِعَةُ: أُخْتُ سَلْمَى (Kak Salma)',
+        items: [
+          { id: 'c1', nameAr: 'قَمِيصٌ أَبْيَضُ', nameId: 'Kemeja Putih', emoji: '👕', priceNum: 70000, priceAr: 'سَبْعُونَ أَلْفَ رُوبِيَّةٍ', descAr: 'قَمِيصٌ جَمِيلٌ لِلْمَدْرَسَةِ، سِعْرُهُ رَخِيصٌ.', descId: 'Kemeja bagus untuk sekolah, harganya murah.' },
+          { id: 'c2', nameAr: 'مِعْطَفٌ جَدِيدٌ', nameId: 'Jaket Baru', emoji: '🧥', priceNum: 150000, priceAr: 'مِائَةٌ وَخَمْسُونَ أَلْفَ رُوبِيَّةٍ', descAr: 'مِعْطَفٌ ثَقِيلٌ وَجَمِيلٌ، سِعْرُهُ غَالٍ.', descId: 'Jaket tebal dan bagus, harganya mahal.' }
+        ]
+      }
+    ];
+
+    const MARKET_MISSIONS = [
+      { q: '1. Kunjungi Kios Buah-buahan (دُكَّانُ الْفَوَاكِهِ): Buah apa yang deskripsinya menyebutkan "سِعْرُهُ غَالٍ قَلِيلًا" (harganya agak mahal)?', opts: ['تُفَّاحٌ أَحْمَرُ (Apel)', 'عِنَبٌ طَازَجٌ (Anggur)', 'مَوْزٌ أَصْفَرُ (Pisang)'], ans: 1 },
+      { q: '2. Kunjungi Kios Sayur & Beras: Berapa harga Beras Putih (أَرُزٌّ أَبْيَضُ) per kilogram?', opts: ['Rp 8.000', 'Rp 10.000', 'Rp 14.000'], ans: 2 },
+      { q: '3. Kunjungi Toko Roti (مَتْجَرُ الْخُبْزِ): Kapan roti segar (خُبْزٌ طَازَجٌ) keluar dari oven menurut deskripsinya?', opts: ['فِي الصَّبَاحِ (Pada pagi hari)', 'فِي اللَّيْلِ (Pada malam hari)', 'فِي الْمَسَاءِ (Pada sore hari)'], ans: 0 },
+      { q: '4. Kunjungi Toko Pakaian (مَتْجَرُ الْمَلَابِسِ): Barang apa yang harganya Rp 70.000 (سَبْعُونَ أَلْفَ رُوبِيَّةٍ)?', opts: ['مِعْطَفٌ جَدِيدٌ (Jaket Baru)', 'قَمِيصٌ أَبْيَضُ (Kemeja Putih)', 'حِذَاءٌ (Sepatu)'], ans: 1 },
+      { q: '5. Berdasarkan seluruh kios, barang mana yang paling murah harganya (Rp 8.000)?', opts: ['خُضْرَوَاتٌ طَازَجَةٌ (Sayuran Hijau)', 'خُبْزٌ طَازَجٌ (Roti Segar)', 'مَوْزٌ أَصْفَرُ (Pisang Kuning)'], ans: 0 }
+    ];
+
+    let activeStallIdx = 0;
+    let selectedMarketItem = VIRTUAL_MARKET_DATA[0].items[0];
+    let virtualCart = [];
+
+    function initVirtualMarket() {
+      renderMarketStalls();
+      selectMarketStall(0);
+      renderMarketMissions();
+    }
+
+    function renderMarketStalls() {
+      const container = document.getElementById('market-stall-tabs');
+      container.innerHTML = VIRTUAL_MARKET_DATA.map((st, idx) => `
+        <button onclick="selectMarketStall(${idx})" id="mstall-${idx}" class="p-3.5 rounded-2xl border-2 ${idx === activeStallIdx ? 'border-emerald-600 bg-emerald-50' : 'border-slate-200 bg-white hover:border-emerald-300'} text-left transition">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">${st.icon}</span>
+            <span class="text-xs font-bold text-slate-700 truncate">${st.nameId}</span>
+          </div>
+          <p class="font-arabic text-base font-bold text-emerald-800 mt-1 truncate">${st.nameAr}</p>
+        </button>
+      `).join('');
+    }
+
+    function selectMarketStall(idx) {
+      activeStallIdx = idx;
+      renderMarketStalls();
+      const stall = VIRTUAL_MARKET_DATA[idx];
+      
+      document.getElementById('market-stall-banner').innerHTML = `
+        <div>
+          <h3 class="font-arabic text-xl sm:text-2xl font-bold text-amber-300">${stall.nameAr}</h3>
+          <p class="text-xs text-emerald-100 font-semibold">${stall.nameId} • <span class="font-arabic text-sm">${stall.vendor}</span></p>
+        </div>
+        <button onclick="speakArabic('${stall.nameAr}')" class="p-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white">
+          🔊
+        </button>
+      `;
+
+      const itemsGrid = document.getElementById('market-items-grid');
+      itemsGrid.innerHTML = stall.items.map(item => `
+        <div onclick="inspectMarketItem('${item.id}')" class="p-4 rounded-2xl bg-white border-2 ${selectedMarketItem.id === item.id ? 'border-amber-500 shadow-md' : 'border-slate-200 hover:border-emerald-400'} cursor-pointer transition text-center">
+          <div class="text-4xl mb-2">${item.emoji}</div>
+          <p class="font-arabic text-lg font-bold text-slate-900">${item.nameAr}</p>
+          <p class="text-xs font-bold text-slate-600">${item.nameId}</p>
+          <span class="inline-block mt-2 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">
+            Rp ${item.priceNum.toLocaleString('id-ID')}
+          </span>
+        </div>
+      `).join('');
+
+      inspectMarketItem(stall.items[0].id);
+    }
+
+    function inspectMarketItem(itemId) {
+      const stall = VIRTUAL_MARKET_DATA[activeStallIdx];
+      const item = stall.items.find(i => i.id === itemId) || stall.items[0];
+      selectedMarketItem = item;
+
+      // Update border highlight di grid
+      const itemsGrid = document.getElementById('market-items-grid');
+      itemsGrid.innerHTML = stall.items.map(it => `
+        <div onclick="inspectMarketItem('${it.id}')" class="p-4 rounded-2xl bg-white border-2 ${selectedMarketItem.id === it.id ? 'border-amber-500 shadow-md' : 'border-slate-200 hover:border-emerald-400'} cursor-pointer transition text-center">
+          <div class="text-4xl mb-2">${it.emoji}</div>
+          <p class="font-arabic text-lg font-bold text-slate-900">${it.nameAr}</p>
+          <p class="text-xs font-bold text-slate-600">${it.nameId}</p>
+          <span class="inline-block mt-2 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">
+            Rp ${it.priceNum.toLocaleString('id-ID')}
+          </span>
+        </div>
+      `).join('');
+
+      const detailBox = document.getElementById('market-product-detail');
+      detailBox.innerHTML = `
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-14 h-14 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-3xl">${item.emoji}</span>
+            <div>
+              <h4 class="font-arabic text-2xl font-bold text-slate-900">${item.nameAr}</h4>
+              <p class="text-xs font-bold text-emerald-700">${item.nameId}</p>
+            </div>
+          </div>
+          <button onclick="speakArabic('${item.nameAr}. ${item.descAr}')" class="p-2.5 rounded-xl bg-emerald-100 hover:bg-emerald-600 text-emerald-700 hover:text-white transition" title="Dengarkan Info Produk">
+            🔊
+          </button>
+        </div>
+
+        <div class="mt-4 p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div class="flex justify-between items-center text-xs">
+            <span class="text-slate-500 font-semibold">السِّعْرُ (Harga):</span>
+            <span class="font-extrabold text-emerald-700">Rp ${item.priceNum.toLocaleString('id-ID')}</span>
+          </div>
+          <p class="font-arabic text-base font-bold text-amber-700">${item.priceAr}</p>
+        </div>
+
+        <div class="mt-3 p-3 rounded-xl bg-emerald-50/60 border border-emerald-100">
+          <span class="text-[10px] font-bold uppercase text-emerald-700 block mb-1">Deskripsi Produk (الْوَصْفُ):</span>
+          <p class="font-arabic text-lg text-slate-800">${item.descAr}</p>
+          <p class="text-xs text-slate-600 italic mt-1">"${item.descId}"</p>
+        </div>
+
+        <button onclick="addToVirtualCart('${item.id}')" class="mt-4 w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs shadow transition flex items-center justify-center gap-2">
+          <span>🛒 Masukkan ke Keranjang (أَشْتَرِي)</span>
+        </button>
+      `;
+    }
+
+    function addToVirtualCart(itemId) {
+      const stall = VIRTUAL_MARKET_DATA[activeStallIdx];
+      const item = stall.items.find(i => i.id === itemId);
+      if (!item) return;
+      virtualCart.push(item);
+      speakArabic(`أَشْتَرِي ${item.nameAr}`);
+      renderVirtualCart();
+    }
+
+    function clearVirtualCart() {
+      virtualCart = [];
+      renderVirtualCart();
+    }
+
+    function renderVirtualCart() {
+      document.getElementById('cart-count').textContent = virtualCart.length;
+      const listEl = document.getElementById('cart-items-list');
+      if (virtualCart.length === 0) {
+        listEl.innerHTML = '<p class="italic">Belum ada barang di keranjang.</p>';
+        document.getElementById('cart-total-price').textContent = 'Rp 0';
+        return;
+      }
+      let total = 0;
+      listEl.innerHTML = virtualCart.map((it, idx) => {
+        total += it.priceNum;
+        return `<div class="flex justify-between items-center py-0.5">
+          <span>${it.emoji} ${it.nameId} (<span class="font-arabic">${it.nameAr}</span>)</span>
+          <span class="font-bold">Rp ${it.priceNum.toLocaleString('id-ID')}</span>
+        </div>`;
+      }).join('');
+      document.getElementById('cart-total-price').textContent = `Rp ${total.toLocaleString('id-ID')}`;
+    }
+
+    function renderMarketMissions() {
+      const container = document.getElementById('market-missions-list');
+      const solvedCount = appState.marketMissionsSolved.filter(Boolean).length;
+      document.getElementById('market-mission-score-badge').textContent = `Skor Misi: ${solvedCount} / 5`;
+
+      container.innerHTML = MARKET_MISSIONS.map((m, idx) => `
+        <div class="p-4 rounded-2xl bg-white border ${appState.marketMissionsSolved[idx] ? 'border-emerald-400' : 'border-amber-200'}">
+          <p class="font-bold text-xs sm:text-sm text-slate-800 mb-2.5">${m.q}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            ${m.opts.map((opt, oIdx) => `
+              <button onclick="checkMarketMission(${idx}, ${oIdx}, ${m.ans}, this)" class="mm-btn-${idx} p-2.5 rounded-xl border border-slate-200 hover:border-emerald-400 text-xs font-semibold text-left transition">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <p id="mm-fb-${idx}" class="text-xs font-bold mt-2 ${appState.marketMissionsSolved[idx] ? 'text-emerald-700' : 'hidden'}">
+            ${appState.marketMissionsSolved[idx] ? '✅ Misi Selesai! Informasi produk berhasil ditemukan.' : ''}
+          </p>
+        </div>
+      `).join('');
+    }
+
+    function checkMarketMission(mIdx, chosen, ans, btn) {
+      const fb = document.getElementById(`mm-fb-${mIdx}`);
+      document.querySelectorAll(`.mm-btn-${mIdx}`).forEach(b => b.classList.remove('bg-emerald-100', 'border-emerald-500', 'bg-rose-100', 'border-rose-500'));
+      fb.classList.remove('hidden');
+      if (chosen === ans) {
+        btn.classList.add('bg-emerald-100', 'border-emerald-500');
+        fb.textContent = '✅ Misi Selesai! Informasi produk berhasil ditemukan.';
+        fb.className = 'text-xs font-bold mt-2 text-emerald-700';
+        playFeedbackTone('success');
+        appState.marketMissionsSolved[mIdx] = true;
+        saveState();
+        const solvedCount = appState.marketMissionsSolved.filter(Boolean).length;
+        document.getElementById('market-mission-score-badge').textContent = `Skor Misi: ${solvedCount} / 5`;
+      } else {
+        btn.classList.add('bg-rose-100', 'border-rose-500');
+        fb.textContent = '❌ Belum tepat. Silakan klik kios dan periksa kartu detail produknya!';
+        fb.className = 'text-xs font-bold mt-2 text-rose-600';
+        playFeedbackTone('error');
+      }
+    }
+
+    // =========================================================================
+    // 8. KUIS EVALUASI (15 SOAL SESUAI KOMPOSISI PROMPT)
+    // =========================================================================
+    const QUIZ_QUESTIONS = [
+      // 1-5: Pilihan ganda berdasarkan teks bacaan
+      {
+        type: 'Pilihan Ganda Teks',
+        q: 'فِي النَّصِّ الْأَوَّلِ: مَعَ مَنْ يَذْهَبُ الْكَاتِبُ إِلَى السُّوقِ؟ (Pada teks 1: Bersama siapa penulis pergi ke pasar?)',
+        opts: ['مَعَ أُمِّهِ (Bersama ibunya)', 'مَعَ أَبِيهِ (Bersama ayahnya)', 'مَعَ أُخْتِهِ (Bersama saudarinya)', 'مَعَ أُسْتَاذِهِ (Bersama gurunya)'],
+        ans: 0,
+        exp: 'Dalam teks 1 tertulis: أَذْهَبُ إِلَى السُّوقِ مَعَ أُمِّي فِي الصَّبَاحِ (Saya pergi ke pasar bersama ibuku di pagi hari).'
+      },
+      {
+        type: 'Pilihan Ganda Teks',
+        q: 'مَاذَا يَسْأَلُ الْكَاتِبُ الْبَائِعَ فِي السُّوقِ؟ (Apa yang ditanyakan penulis kepada penjual di pasar?)',
+        opts: ['عَنْ اِسْمِ الْبَائِعِ (Tentang nama penjual)', 'عَنْ سِعْرِ الْفَوَاكِهِ (Tentang harga buah-buahan)', 'عَنْ طَرِيقِ الْبَيْتِ (Tentang jalan pulang)', 'عَنْ مَتْجَرِ الْمَلَابِسِ (Tentang toko pakaian)'],
+        ans: 1,
+        exp: 'Sesuai kalimat: أَسْأَلُ الْبَائِعَ عَنْ سِعْرِ الْفَوَاكِهِ (Saya bertanya kepada penjual tentang harga buah-buahan).'
+      },
+      {
+        type: 'Pilihan Ganda Teks',
+        q: 'فِي النَّصِّ الثَّانِي: كَمْ سِعْرُ كِيلُو التُّفَّاحِ وَكِيلُو الْمَوْزِ مَعًا؟ (Pada teks 2: Berapa total harga 1 kg apel dan 1 kg pisang?)',
+        opts: ['عِشْرُونَ أَلْفَ رُوبِيَّةٍ (20.000 Rupiah)', 'خَمْسَةَ عَشَرَ أَلْفَ رُوبِيَّةٍ (15.000 Rupiah)', 'خَمْسَةٌ وَثَلَاثُونَ أَلْفَ رُوبِيَّةٍ (35.000 Rupiah)', 'خَمْسُونَ أَلْفَ رُوبِيَّةٍ (50.000 Rupiah)'],
+        ans: 2,
+        exp: 'Apel 20.000 + Pisang 15.000 = 35.000 Rupiah (خَمْسَةٌ وَثَلَاثُونَ أَلْفَ رُوبِيَّةٍ).'
+      },
+      {
+        type: 'Pilihan Ganda Teks',
+        q: 'فِي النَّصِّ الثَّالِثِ: مَا لَوْنُ الْقَمِيصِ الَّذِي تُشَاهِدُهُ فَاطِمَةُ؟ (Pada teks 3: Apa warna kemeja yang dilihat Fatimah?)',
+        opts: ['أَسْوَدُ (Hitam)', 'أَحْمَرُ (Merah)', 'أَبْيَضُ (Putih)', 'أَزْرَقُ (Biru)'],
+        ans: 2,
+        exp: 'Dalam teks 3 disebutkan: تُشَاهِدُ فَاطِمَةُ قَمِيصًا أَبْيَضَ جَمِيلًا (Fatimah melihat kemeja putih yang bagus).'
+      },
+      {
+        type: 'Pilihan Ganda Teks',
+        q: 'مَتَى تَذْهَبُ فَاطِمَةُ إِلَى مَتْجَرِ الْمَلَابِسِ؟ (Kapan Fatimah pergi ke toko pakaian?)',
+        opts: ['يَوْمَ الْإِثْنَيْنِ (Hari Senin)', 'يَوْمَ الْجُمُعَةِ (Hari Jumat)', 'يَوْمَ الْأَحَدِ (Hari Minggu)', 'يَوْمَ السَّبْتِ (Hari Sabtu)'],
+        ans: 2,
+        exp: 'Tertulis pada awal teks 3: تَذْهَبُ فَاطِمَةُ إِلَى مَتْجَرِ الْمَلَابِسِ يَوْمَ الْأَحَدِ (pada hari Minggu).'
+      },
+      // 6-8: Benar atau Salah
+      {
+        type: 'Benar / Salah',
+        q: 'تَشْتَرِي أُمُّ الْكَاتِبِ الْكُتُبَ وَالْأَقْلَامَ فِي السُّوقِ. (Ibu penulis membeli buku dan pena di pasar.)',
+        opts: ['صَحِيحٌ (Benar)', 'خَطَأٌ (Salah)'],
+        ans: 1,
+        exp: 'Salah (خَطَأٌ). Barang yang dibeli di pasar adalah apel, pisang, dan sayuran (التُّفَّاحَ وَالْمَوْزَ وَالْخُضْرَوَاتِ).'
+      },
+      {
+        type: 'Benar / Salah',
+        q: 'الْفَوَاكِهُ فِي دُكَّانِ حَسَنٍ طَازَجَةٌ وَسِعْرُهَا رَخِيصٌ. (Buah-buahan di kios yang dikunjungi Hasan segar dan harganya murah.)',
+        opts: ['صَحِيحٌ (Benar)', 'خَطَأٌ (Salah)'],
+        ans: 0,
+        exp: 'Benar (صَحِيحٌ). Sesuai teks 2: السِّعْرُ رَخِيصٌ وَالْفَوَاكِهُ طَازَجَةٌ.'
+      },
+      {
+        type: 'Benar / Salah',
+        q: 'سِعْرُ الْقَمِيصِ الَّذِي تَشْتَرِيهِ فَاطِمَةُ سَبْعُونَ أَلْفَ رُوبِيَّةٍ. (Harga kemeja yang dibeli Fatimah adalah 70.000 Rupiah.)',
+        opts: ['صَحِيحٌ (Benar)', 'خَطَأٌ (Salah)'],
+        ans: 0,
+        exp: 'Benar (صَحِيحٌ). Fatimah memilih kemeja kedua seharga 70.000 Rupiah karena lebih murah.'
+      },
+      // 9-11: Mencocokkan kosakata dengan arti
+      {
+        type: 'Arti Kosakata',
+        q: 'مَا مَعْنَى كَلِمَةِ "مُشْتَرٍ" بِاللُّغَةِ الْإِنْدُونِيسِيَّةِ؟ (Apa arti kata "مُشْتَرٍ" dalam Bahasa Indonesia?)',
+        opts: ['Penjual', 'Pembeli', 'Pasar', 'Harga'],
+        ans: 1,
+        exp: 'مُشْتَرٍ artinya Pembeli, sedangkan بَائِعٌ artinya Penjual.'
+      },
+      {
+        type: 'Arti Kosakata',
+        q: 'مَا مَعْنَى كَلِمَةِ "خُضْرَوَاتٌ"؟ (Apa arti kata "خُضْرَوَاتٌ"?)',
+        opts: ['Buah-buahan', 'Sayuran', 'Roti', 'Beras'],
+        ans: 1,
+        exp: 'خُضْرَوَاتٌ artinya Sayuran, sedangkan فَوَاكِهُ artinya Buah-buahan.'
+      },
+      {
+        type: 'Arti Kosakata',
+        q: 'مَا ضِدُّ كَلِمَةِ "غَالٍ" (Mahal)? (Apa lawan kata dari "غَالٍ"?)',
+        opts: ['كَبِيرٌ (Besar)', 'رَخِيصٌ (Murah)', 'جَدِيدٌ (Baru)', 'طَازَجٌ (Segar)'],
+        ans: 1,
+        exp: 'Lawan kata dari غَالٍ (mahal) adalah رَخِيصٌ (murah).'
+      },
+      // 12-13: Melengkapi kalimat
+      {
+        type: 'Melengkapi Kalimat',
+        q: 'أَكْمِلِ الْجُمْلَةَ: ثُمَّ أَدْفَعُ ....... وَأَرْجِعُ إِلَى الْبَيْتِ مَعَ أُمِّي.',
+        opts: ['النُّقُودَ (Uang)', 'الْبَائِعَ (Penjual)', 'الصَّبَاحَ (Pagi)', 'السُّوقَ (Pasar)'],
+        ans: 0,
+        exp: 'Kalimat lengkapnya: ثُمَّ أَدْفَعُ النُّقُودَ (Kemudian saya membayar uang).'
+      },
+      {
+        type: 'Melengkapi Kalimat',
+        q: 'أَكْمِلِ الْجُمْلَةَ: يَقُولُ حَسَنٌ لِلْبَائِعِ: ....... كِيلُو تُفَّاحٍ وَكِيلُو مَوْزٍ.',
+        opts: ['أَذْهَبُ (Saya pergi)', 'أُرِيدُ (Saya ingin)', 'أَرْجِعُ (Saya pulang)', 'أَسْأَلُ (Saya bertanya)'],
+        ans: 1,
+        exp: 'Ungkapan yang tepat saat memesan barang adalah أُرِيدُ (Saya ingin).'
+      },
+      // 14-15: Menentukan informasi berdasarkan teks
+      {
+        type: 'Informasi Teks',
+        q: 'مَا الْفِكْرَةُ الرَّئِيسِيَّةُ لِلنَّصِّ الْأَوَّلِ "التَّسَوُّقُ فِي السُّوقِ"؟ (Apa gagasan utama teks pertama?)',
+        opts: ['Berbelanja buah dan sayur di pasar bersama ibu di pagi hari', 'Membeli seragam sekolah di toko pakaian', 'Membuat kue dan roti di dapur', 'Menjual beras di toko'],
+        ans: 0,
+        exp: 'Gagasan utama teks 1 adalah kegiatan berbelanja buah dan sayuran di pasar bersama ibu pada pagi hari.'
+      },
+      {
+        type: 'Informasi Teks',
+        q: 'مَاذَا نَسْتَفِيدُ مِنْ قِصَّةِ فَاطِمَةَ فِي مَتْجَرِ الْمَلَابِسِ؟ (Informasi penting apa yang dapat disimpulkan dari sikap belanja Fatimah?)',
+        opts: ['Fatimah selalu membeli barang yang paling mahal', 'Fatimah teliti membandingkan harga sebelum membeli barang', 'Fatimah tidak suka memakai kemeja putih', 'Fatimah pergi ke toko pada malam hari'],
+        ans: 1,
+        exp: 'Fatimah membandingkan harga kemeja pertama (100.000/mahal) dan kedua (70.000/murah) sebelum memutuskan membeli.'
+      }
+    ];
+
+    let userQuizAnswers = {};
+    let quizSubmitted = false;
+
+    function renderQuizQuestions() {
+      const container = document.getElementById('quiz-questions-container');
+      container.innerHTML = QUIZ_QUESTIONS.map((item, qIdx) => {
+        const userAns = userQuizAnswers[qIdx];
+        let statusBadge = '';
+        let explanationBox = '';
+
+        if (quizSubmitted) {
+          const isCorrect = userAns === item.ans;
+          statusBadge = isCorrect
+            ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">✅ Benar</span>'
+            : '<span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-xs font-bold">❌ Salah</span>';
+          explanationBox = `
+            <div class="mt-3 p-3 rounded-xl text-xs ${isCorrect ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-rose-50 text-rose-900 border border-rose-200'}">
+              <strong>Pembahasan:</strong> ${item.exp}
+            </div>
+          `;
+        }
+
+        return `
+          <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/40">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-purple-100 text-purple-800 text-[11px] font-bold">Soal ${qIdx + 1} • ${item.type}</span>
+              ${statusBadge}
+            </div>
+            <p class="font-bold text-sm sm:text-base text-slate-800 mb-3 leading-relaxed">
+              <span class="font-arabic text-xl">${item.q}</span>
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${item.opts.map((opt, oIdx) => {
+                let btnStyle = 'border-slate-200 bg-white hover:border-purple-400';
+                if (quizSubmitted) {
+                  if (oIdx === item.ans) btnStyle = 'border-emerald-500 bg-emerald-100 text-emerald-900 font-bold';
+                  else if (userAns === oIdx && oIdx !== item.ans) btnStyle = 'border-rose-500 bg-rose-100 text-rose-900';
+                } else if (userAns === oIdx) {
+                  btnStyle = 'border-purple-600 bg-purple-50 text-purple-900 font-bold ring-2 ring-purple-200';
+                }
+
+                return `
+                  <button ${quizSubmitted ? 'disabled' : ''} onclick="selectQuizOption(${qIdx}, ${oIdx})" class="p-3.5 rounded-xl border-2 ${btnStyle} text-left text-xs sm:text-sm transition">
+                    <span class="font-bold mr-1.5">${String.fromCharCode(65 + oIdx)}.</span> ${opt}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${explanationBox}
+          </div>
+        `;
+      }).join('');
+
+      const answeredCount = Object.keys(userQuizAnswers).length;
+      document.getElementById('quiz-answered-status').textContent = `Terjawab: ${answeredCount} / ${QUIZ_QUESTIONS.length} Soal`;
+    }
+
+    function selectQuizOption(qIdx, oIdx) {
+      if (quizSubmitted) return;
+      userQuizAnswers[qIdx] = oIdx;
+      playFeedbackTone('click');
+      renderQuizQuestions();
+    }
+
+    function submitQuiz() {
+      const answeredCount = Object.keys(userQuizAnswers).length;
+      if (answeredCount < QUIZ_QUESTIONS.length) {
+        showToast(`Masih ada ${QUIZ_QUESTIONS.length - answeredCount} soal yang belum dijawab!`, '⚠️');
+        return;
+      }
+
+      quizSubmitted = true;
+      let correctCount = 0;
+      QUIZ_QUESTIONS.forEach((item, idx) => {
+        if (userQuizAnswers[idx] === item.ans) correctCount++;
+      });
+
+      const finalScore = Math.round((correctCount / QUIZ_QUESTIONS.length) * 100);
+      appState.quizResult = { score: finalScore, correctCount, answers: { ...userQuizAnswers } };
+      saveState();
+
+      playFeedbackTone(finalScore >= 75 ? 'success' : 'click');
+
+      let predicate = 'Perlu Bimbingan';
+      if (finalScore >= 90) predicate = 'مُمْتَازٌ (Sangat Baik)';
+      else if (finalScore >= 75) predicate = 'جَيِّدٌ جِدًّا (Baik)';
+      else if (finalScore >= 60) predicate = 'جَيِّدٌ (Cukup)';
+
+      const banner = document.getElementById('quiz-result-banner');
+      banner.classList.remove('hidden');
+      banner.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Hasil Kuis Evaluasi</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold mt-1">Skor Akhir: ${finalScore} / 100</h3>
+            <p class="text-sm text-purple-100 mt-1">Jawaban Benar: <strong>${correctCount}</strong> dari 15 soal • Predikat: <strong>${predicate}</strong></p>
+          </div>
+          <button onclick="navigateTo('sec-reflection')" class="px-5 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm shadow">
+            Lanjut ke Refleksi →
+          </button>
+        </div>
+      `;
+
+      renderQuizQuestions();
+      banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetQuiz() {
+      userQuizAnswers = {};
+      quizSubmitted = false;
+      document.getElementById('quiz-result-banner').classList.add('hidden');
+      renderQuizQuestions();
+      showToast('Kuis evaluasi telah direset. Silakan kerjakan kembali!', '🔄');
+    }
+
+    // =========================================================================
+    // 9. REFLEKSI PEMBELAJARAN & HALAMAN HASIL BELAJAR (RAPOR)
+    // =========================================================================
+    function saveReflection(event) {
+      event.preventDefault();
+      const q1Level = document.querySelector('input[name="ref-q1-level"]:checked')?.value || '';
+      const q1Note = document.getElementById('ref-q1-note').value.trim();
+      const q2 = document.getElementById('ref-q2').value.trim();
+      const q3 = document.getElementById('ref-q3').value.trim();
+      const q4Level = document.querySelector('input[name="ref-q4-level"]:checked')?.value || '';
+      const q4Note = document.getElementById('ref-q4-note').value.trim();
+
+      appState.reflection = { q1Level, q1Note, q2, q3, q4Level, q4Note };
+      saveState();
+      playFeedbackTone('success');
+      showToast('Refleksi berhasil disimpan! Membuka Halaman Hasil Belajar...', '✅');
+      setTimeout(() => navigateTo('sec-report'), 700);
+    }
+
+    function renderReportPage() {
+      document.getElementById('report-date').textContent = new Date().toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+      document.getElementById('report-student-name').textContent = appState.student.name || 'Belum diisi';
+      document.getElementById('report-student-class').textContent = appState.student.className || 'Belum diisi';
+      document.getElementById('report-student-absen').textContent = appState.student.absen || '-';
+
+      if (appState.quizResult) {
+        const sc = appState.quizResult.score;
+        document.getElementById('report-quiz-score').textContent = sc;
+        let pred = 'Perlu Peningkatan';
+        if (sc >= 90) pred = 'مُمْتَازٌ (Sangat Baik)';
+        else if (sc >= 75) pred = 'جَيِّدٌ جِدًّا (Baik)';
+        else if (sc >= 60) pred = 'جَيِّدٌ (Cukup)';
+        document.getElementById('report-quiz-predicate').textContent = `${appState.quizResult.correctCount}/15 Benar • ${pred}`;
+      } else {
+        document.getElementById('report-quiz-score').textContent = '0';
+        document.getElementById('report-quiz-predicate').textContent = 'Belum mengerjakan kuis';
+      }
+
+      document.getElementById('report-game-score').textContent = `${appState.gameTotalScore} Poin`;
+      const mSolved = appState.marketMissionsSolved.filter(Boolean).length;
+      document.getElementById('report-market-score').textContent = `${mSolved} / 5`;
+      const rDone = appState.readingCompleted.filter(Boolean).length;
+      document.getElementById('report-reading-count').textContent = `${rDone} / 3`;
+
+      const refBox = document.getElementById('report-reflection-summary');
+      if (appState.reflection) {
+        const r = appState.reflection;
+        refBox.innerHTML = `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+            <p class="font-bold text-xs text-slate-700">1. Tingkat Pemahaman Teks Belanja:</p>
+            <p class="text-slate-800 mt-0.5"><strong>${r.q1Level}</strong> ${r.q1Note ? `— "${r.q1Note}"` : ''}</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+            <p class="font-bold text-xs text-slate-700">2. Kosakata yang Paling Mudah Diingat:</p>
+            <p class="text-slate-800 mt-0.5">${r.q2}</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+            <p class="font-bold text-xs text-slate-700">3. Bagian yang Masih Sulit Dipahami:</p>
+            <p class="text-slate-800 mt-0.5">${r.q3}</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+            <p class="font-bold text-xs text-slate-700">4. Manfaat Media Pembelajaran:</p>
+            <p class="text-slate-800 mt-0.5"><strong>${r.q4Level}</strong> ${r.q4Note ? `— "${r.q4Note}"` : ''}</p>
+          </div>
+        `;
+      } else {
+        refBox.innerHTML = '<p class="italic text-slate-400">Belum ada data refleksi yang disimpan. Silakan isi di menu Refleksi Pembelajaran.</p>';
+      }
+    }
+
+    function confirmResetAllProgress() {
+      localStorage.removeItem(STORAGE_KEY);
+      appState = {
+        student: { name: '', className: '', absen: '' },
+        vocabListened: [],
+        readingCompleted: [false, false, false],
+        compCompleted: { info: false, meaning: false, tf: false, fill: false },
+        gameTotalScore: 0,
+        marketMissionsSolved: [false, false, false, false, false],
+        quizResult: null,
+        reflection: null
+      };
+      userQuizAnswers = {};
+      quizSubmitted = false;
+      updateGlobalUI();
+      renderVocabGrid();
+      renderQuizQuestions();
+      renderReportPage();
+      showToast('Seluruh progres belajar telah berhasil direset.', '🗑️');
+    }
+
+    // =========================================================================
+    // 10. NAVIGASI, IDENTITAS SISWA & UPDATE UI GLOBAL
+    // =========================================================================
+    const NAV_ITEMS = [
+      { id: 'sec-home', label: '1. Halaman Pembuka', ar: 'الرَّئِيسِيَّةُ', icon: 'home' },
+      { id: 'sec-guide', label: '2. Petunjuk & Tujuan', ar: 'الْأَهْدَافُ', icon: 'compass' },
+      { id: 'sec-vocab', label: '3. Materi Kosakata', ar: 'الْمُفْرَدَاتُ', icon: 'book-a' },
+      { id: 'sec-reading', label: '4. Teks Bacaan', ar: 'النَّصُّ الْقِرَائِيُّ', icon: 'book-open' },
+      { id: 'sec-comprehension', label: '5. Memahami Teks', ar: 'فَهْمُ الْمَقْرُوءِ', icon: 'check-circle-2' },
+      { id: 'sec-games', label: '6. Game Edukasi', ar: 'لُعْبَةٌ تَعْلِيمِيَّةٌ', icon: 'gamepad-2' },
+      { id: 'sec-market', label: '7. Pasar Virtual', ar: 'السُّوقُ الِافْتِرَاضِيُّ', icon: 'store' },
+      { id: 'sec-quiz', label: '8. Kuis Evaluasi (15)', ar: 'الِاخْتِبَارُ', icon: 'award' },
+      { id: 'sec-reflection', label: '9. Refleksi Belajar', ar: 'التَّأَمُّلُ الذَّاتِيُّ', icon: 'message-square-heart' },
+      { id: 'sec-report', label: '10. Hasil Belajar', ar: 'نَتَائِجُ التَّعَلُّمِ', icon: 'file-badge' }
+    ];
+
+    let currentSection = 'sec-home';
+
+    function renderSidebarNav() {
+      const navList = document.getElementById('nav-menu-list');
+      navList.innerHTML = NAV_ITEMS.map(item => {
+        const isActive = currentSection === item.id;
+        return `
+          <button onclick="navigateTo('${item.id}')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left transition ${isActive ? 'bg-emerald-600 text-white font-bold shadow-sm' : 'text-slate-600 hover:bg-emerald-50 hover:text-emerald-800 font-medium'}">
+            <div class="flex items-center gap-2.5 truncate">
+              <i data-lucide="${item.icon}" class="w-4 h-4 shrink-0 ${isActive ? 'text-amber-300' : 'text-slate-400'}"></i>
+              <span class="text-xs truncate">${item.label}</span>
+            </div>
+            <span class="font-arabic text-xs ${isActive ? 'text-amber-200' : 'text-slate-400'} shrink-0 ml-1">${item.ar}</span>
+          </button>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function navigateTo(sectionId) {
+      currentSection = sectionId;
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(sectionId)?.classList.remove('hidden');
+
+      renderSidebarNav();
+      if (sectionId === 'sec-report') renderReportPage();
+
+      // Tutup sidebar mobile jika terbuka
+      const sidebar = document.getElementById('sidebar-nav');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      sidebar.classList.add('-translate-x-full');
+      backdrop.classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileSidebar() {
+      const sidebar = document.getElementById('sidebar-nav');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      sidebar.classList.toggle('-translate-x-full');
+      backdrop.classList.toggle('hidden');
+    }
+
+    function startLearningFromHome() {
+      const name = document.getElementById('home-input-name').value.trim();
+      const className = document.getElementById('home-input-class').value.trim();
+      const absen = document.getElementById('home-input-absen').value.trim();
+
+      if (name) appState.student.name = name;
+      if (className) appState.student.className = className;
+      if (absen) appState.student.absen = absen;
+
+      if (!appState.student.name) {
+        showToast('Silakan masukkan Nama Lengkap terlebih dahulu ya!', '✍️');
+        document.getElementById('home-input-name').focus();
+        return;
+      }
+
+      saveState();
+      playFeedbackTone('success');
+      showToast(`أَهْلًا وَسَهْلًا ${appState.student.name}! Selamat belajar!`, '🎓');
+      navigateTo('sec-guide');
+    }
+
+    function openStudentModal() {
+      document.getElementById('modal-name').value = appState.student.name || '';
+      document.getElementById('modal-class').value = appState.student.className || '';
+      document.getElementById('modal-absen').value = appState.student.absen || '';
+      const modal = document.getElementById('student-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeStudentModal() {
+      const modal = document.getElementById('student-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveStudentIdentity(e) {
+      e.preventDefault();
+      appState.student.name = document.getElementById('modal-name').value.trim();
+      appState.student.className = document.getElementById('modal-class').value.trim();
+      appState.student.absen = document.getElementById('modal-absen').value.trim();
+      saveState();
+      closeStudentModal();
+      if (currentSection === 'sec-report') renderReportPage();
+      showToast('Identitas peserta didik berhasil diperbarui!', '✅');
+    }
+
+    function updateGlobalUI() {
+      const { name, className, absen } = appState.student;
+      document.getElementById('sidebar-student-name').textContent = name || 'Peserta Didik';
+      document.getElementById('sidebar-student-info').textContent = name ? `Kelas ${className || '-'} • Absen ${absen || '-'}` : 'Klik untuk isi identitas';
+      document.getElementById('mobile-student-badge').textContent = name || 'Isi Nama';
+
+      if (document.getElementById('home-input-name')) {
+        document.getElementById('home-input-name').value = name || '';
+        document.getElementById('home-input-class').value = className || '';
+        document.getElementById('home-input-absen').value = absen || '';
+      }
+
+      document.getElementById('total-game-score-display').textContent = `${appState.gameTotalScore} Poin`;
+
+      // Hitung persentase progres belajar keseluruhan
+      let points = 0;
+      if (name) points += 10;
+      points += Math.min(20, Math.round((appState.vocabListened.length / 16) * 20));
+      points += appState.readingCompleted.filter(Boolean).length * 10; // maks 30
+      const compDone = Object.values(appState.compCompleted).filter(Boolean).length;
+      points += compDone * 5; // maks 20
+      if (appState.quizResult) points += 10;
+      if (appState.reflection) points += 10;
+
+      const pct = Math.min(100, points);
+      document.getElementById('overall-progress-text').textContent = `${pct}%`;
+      document.getElementById('overall-progress-bar').style.width = `${pct}%`;
+    }
+
+    // =========================================================================
+    // INISIALISASI SAAT HALAMAN DIMUAT
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderSidebarNav();
+      renderVocabGrid();
+      renderActiveReading();
+      renderCompWorkspace();
+      initVirtualMarket();
+      renderQuizQuestions();
+      updateGlobalUI();
+
+      // Preload voices untuk SpeechSynthesis
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.getVoices();
+      }
+    });
+  </script>
+</body>
+</html>
